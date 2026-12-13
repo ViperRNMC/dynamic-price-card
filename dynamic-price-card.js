@@ -3614,7 +3614,7 @@ customElements.define("dynamic-price-card-editor", PriceTimelineEditor);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "dynamic-price-card",
-  name: "Dynamic Energy Price Card",
+  name: "Dynamic Price Card",
   preview: false,
   description: "Automatic dynamic electricity prices with a compact timeline and responsive views",
 });
