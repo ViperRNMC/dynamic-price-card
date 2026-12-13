@@ -19,15 +19,15 @@ A Home Assistant Lovelace card for dynamic electricity prices. View current and 
 
 In HACS, add `ViperRNMC/dynamic-price-card` as a custom **Plugin** repository, then install the card.
 
-## Configuration
+## Configure in Home Assistant
 
-```yaml
-type: custom:dynamic-price-card
-entity: sensor.sem_frank_energie_all_in
-window_hours: 2
-```
+1. Edit a dashboard and select **Add card**.
+2. Choose **Dynamic Price Card**.
+3. Select your sensor in **Price sensor**.
+4. Choose a view in **Display Settings** and adjust other options as needed.
+5. Save the card.
 
-Use `price` instead of `entity` if preferred. The default view is `timeline`; available views are `timeline`, `bar`, `blocks`, `circle`, and `graph`.
+Available views are **Timeline**, **Bar**, **Blocks**, **Circle**, and **Graph**.
 
 ## Supported price data
 
