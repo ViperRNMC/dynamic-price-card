@@ -8,6 +8,11 @@ import da from "./localize/da.js";
 import nl from "./localize/nl.js";
 import no from "./localize/no.js";
 import sv from "./localize/sv.js";
+import {
+  findDynamicPriceEntities,
+  getAutoDetectedPriceEntity,
+  normalizePriceData,
+} from "./price-data.js";
 
 const languages = { en, de, es, fr, da, nl, no, sv };
 function localize(key, lang) {
@@ -847,15 +852,15 @@ class PriceTimelineCard extends LitElement {
   }
 
   setConfig(config) {
-    const price = config.price || config.entity;
-    if (!price) throw new Error(localize("missing_price", "en"));
+    const price = config.price || config.entity || "";
     
     // Only reset _dayOffset if this is the initial config or price entity changed
-    const shouldResetOffset = !this.config || this.config.price !== config.price;
+    const shouldResetOffset = !this.config || this.config.price !== price;
     
     this.config = {
       ...config,
       price,
+      view: config.view ?? "timeline",
       window_hours: config.window_hours ?? 2,
       navigation_settings: {
         day_switch: config.navigation_settings?.day_switch ?? config.day_switch ?? true,
@@ -953,40 +958,7 @@ class PriceTimelineCard extends LitElement {
 
   _getDataForOffset(entity, offset = 0) {
     const attributes = entity?.attributes || {};
-    const rawData = Array.isArray(attributes.data)
-      ? attributes.data
-      : Array.isArray(attributes.prices)
-        ? attributes.prices
-        : [
-            ...(Array.isArray(attributes.raw_today) ? attributes.raw_today : []),
-            ...(Array.isArray(attributes.raw_tomorrow) ? attributes.raw_tomorrow : []),
-          ];
-
-    const allData = rawData.map((item) => {
-      if (item?.start && item?.end && item.value !== undefined) {
-        return {
-          start_time: item.start,
-          end_time: item.end,
-          price_per_kwh: Number(item.value),
-        };
-      }
-      if (item?.from && item?.till && item.price !== undefined) {
-        // Frank Energie format
-        return {
-          start_time: item.from,
-          end_time: item.till,
-          price_per_kwh: Number(item.price),
-        };
-      }
-      return item;
-    }).filter((item) =>
-      item &&
-      Number.isFinite(new Date(item.start_time).getTime()) &&
-      Number.isFinite(Number(item.price_per_kwh))
-    ).map((item) => ({
-      ...item,
-      price_per_kwh: Number(item.price_per_kwh),
-    })).sort((a, b) => new Date(a.start_time) - new Date(b.start_time));
+    const allData = normalizePriceData(attributes);
     
     if (offset === 2) {
       const now = new Date();
@@ -2267,6 +2239,10 @@ class PriceTimelineCard extends LitElement {
     if (!this._hass) return html``;
     const lang = this._lang;
 
+    if (!this.config?.price) {
+      return html`<ha-card><div style="padding: 16px">${localize("missing_price", lang)}</div></ha-card>`;
+    }
+
     const entity = this._hass.states[this.config.price];
 
     //read average parameter
@@ -2322,7 +2298,6 @@ class PriceTimelineCard extends LitElement {
 
     
     let cardContent;
-    console.log('Dynamic Price Card - View mode:', this.config.view);
     switch (this.config.view) {
       case "timeline":
         cardContent = this._renderTimeline(data, currentIndex, avg, lang);
@@ -2334,14 +2309,12 @@ class PriceTimelineCard extends LitElement {
         cardContent = this._renderBar(data, dataIntervalls, currentIndex, avg, lang);
         break;
       case "blocks":
-        console.log('Rendering blocks view');
         cardContent = this._renderBlocks(data, dataIntervalls, currentIndex, avg, lang);
         break;
       case "graph":
         cardContent = this._renderChart(data, dataIntervalls, currentIndex, avg, lang);
         break;
       default:
-        console.log('No view specified, defaulting to timeline');
         cardContent = this._renderTimeline(data, currentIndex, avg, lang);
     }
 
@@ -2383,6 +2356,10 @@ class PriceTimelineCard extends LitElement {
   static getConfigElement() {
     return document.createElement("dynamic-price-card-editor");
   }
+
+  static getStubConfig(hass) {
+    return { price: getAutoDetectedPriceEntity(hass?.states ?? {}) };
+  }
 }
 
 customElements.define("dynamic-price-card", PriceTimelineCard);
@@ -2422,21 +2399,59 @@ class PriceTimelineEditor extends LitElement {
         color_scheme: "default",
       },
       ...config,
+      price: config.price || config.entity || "",
     };
   }
   set hass(hass) {
     this._hass = hass;
+    const states = hass?.states ?? {};
+    if (states !== this._states) {
+      this._states = states;
+      this._dynamicPriceEntities = findDynamicPriceEntities(states);
+    }
+    this.requestUpdate();
   }
 
 
   _valueChanged(ev) {
-    if (!this._config || !this._hass) return;
+    if (!this._config) return;
     const newData = ev.detail.value;
-    
-    // Keep nested structure from expandable sections
-    const newConfig = { ...this._config, ...newData };
-    
-    // Convert view_mode from display_settings to top-level view
+
+    const newConfig = {
+      ...this._config,
+      ...newData,
+      price: Object.hasOwn(newData, "price")
+        ? newData.price
+        : this._config.price || this._config.entity || "",
+      window_hours: newData.price_settings && Object.hasOwn(newData.price_settings, "window_hours")
+        ? newData.price_settings.window_hours
+        : this._config.window_hours,
+      average: newData.price_settings && Object.hasOwn(newData.price_settings, "average")
+        ? newData.price_settings.average
+        : this._config.average,
+      currency: newData.price_settings && Object.hasOwn(newData.price_settings, "currency")
+        ? newData.price_settings.currency
+        : this._config.currency,
+      display_settings: {
+        ...this._config.display_settings,
+        ...newData.display_settings,
+      },
+      navigation_settings: {
+        ...this._config.navigation_settings,
+        ...newData.navigation_settings,
+      },
+      price_optimization: {
+        ...this._config.price_optimization,
+        ...newData.price_optimization,
+      },
+      appearance_settings: {
+        ...this._config.appearance_settings,
+        ...newData.appearance_settings,
+      },
+    };
+
+    delete newConfig.price_settings;
+
     if (newData.display_settings?.view_mode) {
       newConfig.view = newData.display_settings.view_mode;
       delete newConfig.display_settings.view_mode;
@@ -2458,15 +2473,31 @@ class PriceTimelineEditor extends LitElement {
     if (!this._config) return html``;
     const lang = this._hass?.language || "en";
 
-    let mode = this._config.view;
+    const mode = this._config.view || "timeline";
+    const dynamicPriceEntities = this._dynamicPriceEntities ?? [];
+    const configuredPrice = this._config.price || this._config.entity || "";
+    const includeEntities = [...new Set([
+      ...dynamicPriceEntities,
+      ...(configuredPrice ? [configuredPrice] : []),
+    ])];
+    const priceSelector = dynamicPriceEntities.length
+      ? { entity: { include_entities: includeEntities } }
+      : { entity: { domain: "sensor" } };
 
     const schema = [
-      // Entity & Basic Settings
-      { name: "price", selector: { entity: { domain: "sensor" } } },
-      { name: "window_hours", selector: { number: { min: 1, max: 24, step: 1, mode: "box" } } },
-      { name: "average", selector: { number: { min: 0, max: 2, step: 0.001, mode: "box" } } },
-      { name: "currency", selector: { text: {} } },
-      
+      { name: "price", selector: priceSelector },
+      {
+        name: "price_settings",
+        type: "expandable",
+        title: localize("editor_price_settings", lang),
+        icon: "mdi:currency-eur",
+        schema: [
+          { name: "window_hours", selector: { number: { min: 1, max: 24, step: 1, mode: "box" } } },
+          { name: "average", selector: { number: { min: 0, max: 2, step: 0.001, mode: "box" } } },
+          { name: "currency", selector: { text: {} } },
+        ],
+      },
+
       // View & Display Settings
       {
         name: "display_settings",
@@ -2480,11 +2511,11 @@ class PriceTimelineEditor extends LitElement {
               select: {
                 mode: "dropdown",
                 options: [
-                  { value: "timeline", label: "Timeline" },
-                  { value: "bar", label: "Bar" },
-                  { value: "blocks", label: "Blocks" },
-                  { value: "circle", label: "Circle" },
-                  { value: "graph", label: "Graph" },
+                  { value: "timeline", label: localize("editor_view_timeline", lang) },
+                  { value: "bar", label: localize("editor_view_bar", lang) },
+                  { value: "blocks", label: localize("editor_view_blocks", lang) },
+                  { value: "circle", label: localize("editor_view_circle", lang) },
+                  { value: "graph", label: localize("editor_view_graph", lang) },
                 ],
               },
             },
@@ -2573,9 +2604,12 @@ class PriceTimelineEditor extends LitElement {
 
     // Structure data to match expandable sections
     const data = {
-      price: this._config.price || "",
-      average: this._config.average,
-      currency: this._config.currency || "",
+      price: this._config.price || this._config.entity || "",
+      price_settings: {
+        window_hours: this._config.window_hours ?? 2,
+        average: this._config.average,
+        currency: this._config.currency || "",
+      },
       display_settings: {
         view_mode: mode,
         slider: this._config.display_settings?.slider ?? false,
@@ -2641,5 +2675,5 @@ window.customCards.push({
   type: "dynamic-price-card",
   name: "Dynamic Price Card",
   preview: false,
-  description: "Card that visualizes dynamic electricity prices on a timeline, circle or graph",
+  description: "Automatically detects dynamic price sensors and displays timeline, bar, blocks, circle, and graph views",
 });
