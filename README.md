@@ -6,7 +6,7 @@
 
 [![hacs][hacs-default]][hacs-default-link] [![hacs][hacs-validate]][hacs-validate-link]
 
-# ![icon](./assets/icon_40_40.png) Dynamic Price Card
+# ![Dynamic Price Card icon](./assets/dynamic-price-card-icon.svg) Dynamic Price Card
 
 A custom Home Assistant Lovelace card for dynamic electricity prices. It reads hourly or quarter-hourly intervals from common price attributes, including Frank Energie's `raw_today` and `raw_tomorrow`, and highlights the current price and cheapest consecutive window.
 
