@@ -6,17 +6,14 @@
       <stop offset="1" stop-color="#0b172a"/>
     </linearGradient>
     <linearGradient id="bolt" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0" stop-color="#ffe17a"/>
-      <stop offset="1" stop-color="#ffad42"/>
+      <stop offset="0" stop-color="#70dcff"/>
+      <stop offset="1" stop-color="#2388ed"/>
     </linearGradient>
   </defs>
   <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#background)"/>
 
-  <circle cx="140" cy="112" r="52" fill="#203859" stroke="#46bdff" stroke-width="8"/>
-  <path d="m151 72-39 45h25l-13 37 48-55h-27l14-27z" fill="url(#bolt)" transform="translate(140 112) scale(.62) translate(-140 -112)"/>
-
   <circle cx="399" cy="112" r="52" fill="#203859" stroke="#f4bd51" stroke-width="8"/>
-  <text x="399" y="134" fill="#ffe17a" font-family="Arial, sans-serif" font-size="66" font-weight="700" text-anchor="middle">€</text>
+  <text x="399" y="134" fill="#ffe17a" fill-opacity=".5" font-family="Arial, sans-serif" font-size="66" font-weight="700" text-anchor="middle">€</text>
 
   <g fill="none" stroke="#6b819d" stroke-linecap="round" stroke-width="5" opacity=".34">
     <path d="M83 250h346"/>
@@ -26,11 +23,11 @@
   <path d="M83 427h346" fill="none" stroke="#91a5bd" stroke-linecap="round" stroke-width="7" opacity=".7"/>
 
   <g>
-    <rect x="105" y="337" width="46" height="90" rx="12" fill="#35b77c"/>
-    <rect x="171" y="284" width="46" height="143" rx="12" fill="#8fc75d"/>
-    <rect x="237" y="312" width="46" height="115" rx="12" fill="#e1c451"/>
-    <rect x="303" y="217" width="46" height="210" rx="12" fill="#ee9950"/>
-    <rect x="369" y="266" width="46" height="161" rx="12" fill="#e66f67"/>
+    <rect x="105" y="362" width="46" height="65" rx="12" fill="#35b77c"/>
+    <rect x="171" y="332" width="46" height="95" rx="12" fill="#8fc75d"/>
+    <rect x="237" y="352" width="46" height="75" rx="12" fill="#e1c451"/>
+    <rect x="303" y="297" width="46" height="130" rx="12" fill="#ee9950"/>
+    <rect x="369" y="327" width="46" height="100" rx="12" fill="#e66f67"/>
   </g>
 
   <path d="m128 304 66-49 66 29 66-94 66 39" fill="none" stroke="#d8f5ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"/>
@@ -40,5 +37,11 @@
     <circle cx="260" cy="284" r="11"/>
     <circle cx="326" cy="190" r="11"/>
     <circle cx="392" cy="229" r="11"/>
+  </g>
+
+  <g opacity=".7" transform="translate(272 276) scale(1.25) translate(-272 -276)">
+    <path d="m306 122-124 154h69l-31 152 142-196h-75l26-110z" fill="none" stroke="#0b172a" stroke-linejoin="round" stroke-width="28"/>
+    <path d="m306 122-124 154h69l-31 152 142-196h-75l26-110z" fill="none" stroke="#f5fbff" stroke-linejoin="round" stroke-width="13"/>
+    <path d="m306 122-124 154h69l-31 152 142-196h-75l26-110z" fill="url(#bolt)" stroke="#bceeff" stroke-linejoin="round" stroke-width="3"/>
   </g>
 </svg>
