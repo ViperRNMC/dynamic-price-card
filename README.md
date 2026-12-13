@@ -8,54 +8,35 @@
 
 # ![icon](./assets/icon_40_40.png) Dynamic Price Card
 
-A custom Home Assistant Lovelace card that visualizes **hourly energy prices** or **15-minutes energy prices** on a timeline , circle or graph.  
-Prices are color-coded in relation to the daily average, so you can quickly spot cheap and expensive hours or slots.  
-Supports multiple languages and three different modes and dark&light theme or default theme colors of your current theme
+A custom Home Assistant Lovelace card for dynamic electricity prices. It reads hourly or quarter-hourly intervals from common price attributes, including Frank Energie's `raw_today` and `raw_tomorrow`, and highlights the current price and cheapest consecutive window.
+
+![Dynamic Price Card preview](./assets/dynamic-price-card-preview.svg)
 
 ---
 
 ## 🚀 Features
-Inspired by Tibber, this custom card visualizes **hourly energy prices** on a timeline or circle.
+The timeline view is designed for quick at-a-glance price checking. It shows the sensor's current interval, the cheapest configurable window, and a color-coded chart for today or tomorrow.
 
-- 📊 Timeline view , circle view or graph view of today's hourly or 15-minutes electricity prices  
-- 🎨 Color coding above/below daily average  
-- ⏰ Current time highlighted  
+- 📊 Timeline, bar, blocks, circle, and graph views
+- 🍃 Cheapest consecutive hours highlighted (two hours by default)
+- 🟢 Prices grouped into cheap, normal, and expensive intervals
 - 🌍 Multi-language support
-- ⚡ Simple configuration
-- 🔄 toggle today / tomorrow
+- 🔄 Today/tomorrow switch
+- ⚡ Direct support for Frank Energie `raw_today` and `raw_tomorrow`
 
-The card can highlight the cheapest times of the day if you want (you can activated it in configuration - see chapter parameters)
+Example configuration:
 
-![cheap_time_slots](./assets/examples/light_graph_cheap_times.png) 
+```yaml
+type: custom:dynamic-price-card
+entity: sensor.sem_frank_energie_all_in
+window_hours: 2
+```
 
 ### Timeline mode:
-By default, the card shows a **timeline view** of today's electricity prices.  
-Each bar represents one hour of the day, colored **turquoise** if the price is below the daily average and **orange** if above.
-The current time is highlighted with a marker, while **past hours** are shown faded to provide a quick visual distinction between past and upcoming prices.
-A scale below the timeline shows the hours of the day.
-With the optional parameters (see below), you can enable either a time adjustment slider or a toggle switch to switch between today and tomorrow views.
+The default timeline matches the preview above. Each column represents one price interval; colors distinguish lower, middle, and higher prices. The cheapest window is outlined, and the day switch lets you move between today's and tomorrow's data.
 
-- light
-  
-![screenshot_light_timeline](./assets/examples/light_timeline.png) 
+The visual editor offers five view modes: **Timeline**, **Bar**, **Blocks**, **Circle**, and **Graph**. If an installed dashboard only shows Timeline and Bar, reload the frontend after updating the card and check that the resource points to `dynamic-price-card.js`.
 
-- dark
-
-![screenshot_dark_timeline](./assets/examples/dark_timeline.png) 
-
-- with day toggler
-
-![screenshot_light_timeline_toggler](./assets/examples/light_timeline_day_toggler.png) 
-
-- with day toggler and slider
-
-![screenshot_light_timeline_toggler_slider](./assets/examples/light_timeline_both.png) 
-
-- with time slider
-
-![screenshot_light_timeline_slider](./assets/examples/light_timeline_slider.png) 
-
-  
 ### Circle mode:
 If `view: circle` is set, the card switches to a **circle view**.  
 The colored ring shows the current price in relation to the minimum and maximum of the day.  
@@ -245,15 +226,11 @@ window_hours: 2
 ```
 
 ### HACS
-#### Community Store
-The card is available in HACS (Home Assistant Community Store).
+Install it through HACS as a custom repository:
 
-[![Add HACS Repository](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ViperRNMC&repository=dynamic-price-card)
-
-#### Custom Repositories
 1. Open HACS  
-2. Frontend → top right menu → Custom Repositories → `ViperRNMC/dynamic-price-card`  
-3. Select type: Dashboard  
+2. Frontend → top-right menu → Custom repositories
+3. Add `ViperRNMC/dynamic-price-card` with category **Dashboard**
 4. Install  
 
 ### Manual Installation (without HACS)
@@ -403,12 +380,10 @@ cheap_time_sources:
 
 #### Configuration with Visual Editor
 
-The configuration can also be done using the built-in form editor (visual editor).
-
-![Visual Editor](./assets/examples/editor.png)
+The built-in form editor includes Timeline, Bar, Blocks, Circle, and Graph views under **View & Display Settings**. If the editor shows only Timeline and Bar, reload the frontend to clear its cached card resource.
 
 <!--BADGES-->
-[hacs-default]: https://img.shields.io/badge/HACS-Default-blue?style=flat&logo=homeassistantcommunitystore&logoSize=auto
+[hacs-default]: https://img.shields.io/badge/HACS-Custom%20Repository-blue?style=flat&logo=homeassistantcommunitystore&logoSize=auto
 [hacs-default-link]: https://my.home-assistant.io/redirect/hacs_repository/?owner=ViperRNMC&repository=dynamic-price-card&category=plugin
-[hacs-validate]: https://github.com/ngocjohn/lunar-phase-card/actions/workflows/validate.yaml/badge.svg
+[hacs-validate]: https://github.com/ViperRNMC/dynamic-price-card/actions/workflows/validate.yaml/badge.svg
 [hacs-validate-link]: https://github.com/ViperRNMC/dynamic-price-card/actions/workflows/validate.yaml
