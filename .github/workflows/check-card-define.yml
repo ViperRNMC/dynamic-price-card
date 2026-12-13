@@ -1,0 +1,30 @@
+name: Check customElements.define
+
+on:
+  push:
+    paths:
+      - "dynamic-price-card.js"
+  pull_request:
+    paths:
+      - "dynamic-price-card.js"
+
+jobs:
+  check-define:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify customElements.define
+        run: |
+          if grep -q 'customElements.define("dynamic-price-card-test", PriceTimelineCard);' dynamic-price-card.js; then
+            echo "❌ Found forbidden -test definition in dynamic-price-card.js"
+            exit 1
+          fi
+
+          if ! grep -q 'customElements.define("dynamic-price-card", PriceTimelineCard);' dynamic-price-card.js; then
+            echo "❌ Missing required customElements.define(\"dynamic-price-card\", PriceTimelineCard);"
+            exit 1
+          fi
+
+          echo "✅ customElements.define is correct"

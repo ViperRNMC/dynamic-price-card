@@ -1,0 +1,37 @@
+name: Build and Release
+
+on:
+  release:
+    types: [created, published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build with Rollup
+        run: npm run build
+
+      - name: List dist contents
+        run: ls -la dist
+
+      - name: Prepare release asset
+        run: cp dist/dynamic-price-card.js dynamic-price-card.js
+
+      - name: Upload build to release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: dynamic-price-card.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
