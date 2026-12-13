@@ -1,585 +1,18 @@
-/**
- * @license
- * Copyright 2019 Google LLC
- * SPDX-License-Identifier: BSD-3-Clause
- */
-const t$1=globalThis,e$2=t$1.ShadowRoot&&(void 0===t$1.ShadyCSS||t$1.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,s$2=Symbol(),o$3=new WeakMap;let n$2 = class n{constructor(t,e,o){if(this._$cssResult$=!0,o!==s$2)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e;}get styleSheet(){let t=this.o;const s=this.t;if(e$2&&void 0===t){const e=void 0!==s&&1===s.length;e&&(t=o$3.get(s)),void 0===t&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),e&&o$3.set(s,t));}return t}toString(){return this.cssText}};const r$2=t=>new n$2("string"==typeof t?t:t+"",void 0,s$2),i$3=(t,...e)=>{const o=1===t.length?t[0]:e.reduce((e,s,o)=>e+(t=>{if(!0===t._$cssResult$)return t.cssText;if("number"==typeof t)return t;throw Error("Value passed to 'css' function must be a 'css' function result: "+t+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(s)+t[o+1],t[0]);return new n$2(o,t,s$2)},S$1=(s,o)=>{if(e$2)s.adoptedStyleSheets=o.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(const e of o){const o=document.createElement("style"),n=t$1.litNonce;void 0!==n&&o.setAttribute("nonce",n),o.textContent=e.cssText,s.appendChild(o);}},c$2=e$2?t=>t:t=>t instanceof CSSStyleSheet?(t=>{let e="";for(const s of t.cssRules)e+=s.cssText;return r$2(e)})(t):t;
+import { LitElement, html, css } from "lit-element";
 
-/**
- * @license
- * Copyright 2017 Google LLC
- * SPDX-License-Identifier: BSD-3-Clause
- */const{is:i$2,defineProperty:e$1,getOwnPropertyDescriptor:h$1,getOwnPropertyNames:r$1,getOwnPropertySymbols:o$2,getPrototypeOf:n$1}=Object,a$1=globalThis,c$1=a$1.trustedTypes,l$1=c$1?c$1.emptyScript:"",p$1=a$1.reactiveElementPolyfillSupport,d$1=(t,s)=>t,u$1={toAttribute(t,s){switch(s){case Boolean:t=t?l$1:null;break;case Object:case Array:t=null==t?t:JSON.stringify(t);}return t},fromAttribute(t,s){let i=t;switch(s){case Boolean:i=null!==t;break;case Number:i=null===t?null:Number(t);break;case Object:case Array:try{i=JSON.parse(t);}catch(t){i=null;}}return i}},f$1=(t,s)=>!i$2(t,s),b$1={attribute:!0,type:String,converter:u$1,reflect:!1,useDefault:!1,hasChanged:f$1};Symbol.metadata??=Symbol("metadata"),a$1.litPropertyMetadata??=new WeakMap;let y$1 = class y extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t);}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,s=b$1){if(s.state&&(s.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(t)&&((s=Object.create(s)).wrapped=!0),this.elementProperties.set(t,s),!s.noAccessor){const i=Symbol(),h=this.getPropertyDescriptor(t,i,s);void 0!==h&&e$1(this.prototype,t,h);}}static getPropertyDescriptor(t,s,i){const{get:e,set:r}=h$1(this.prototype,t)??{get(){return this[s]},set(t){this[s]=t;}};return {get:e,set(s){const h=e?.call(this);r?.call(this,s),this.requestUpdate(t,h,i);},configurable:!0,enumerable:!0}}static getPropertyOptions(t){return this.elementProperties.get(t)??b$1}static _$Ei(){if(this.hasOwnProperty(d$1("elementProperties")))return;const t=n$1(this);t.finalize(),void 0!==t.l&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties);}static finalize(){if(this.hasOwnProperty(d$1("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(d$1("properties"))){const t=this.properties,s=[...r$1(t),...o$2(t)];for(const i of s)this.createProperty(i,t[i]);}const t=this[Symbol.metadata];if(null!==t){const s=litPropertyMetadata.get(t);if(void 0!==s)for(const[t,i]of s)this.elementProperties.set(t,i);}this._$Eh=new Map;for(const[t,s]of this.elementProperties){const i=this._$Eu(t,s);void 0!==i&&this._$Eh.set(i,t);}this.elementStyles=this.finalizeStyles(this.styles);}static finalizeStyles(s){const i=[];if(Array.isArray(s)){const e=new Set(s.flat(1/0).reverse());for(const s of e)i.unshift(c$2(s));}else void 0!==s&&i.push(c$2(s));return i}static _$Eu(t,s){const i=s.attribute;return !1===i?void 0:"string"==typeof i?i:"string"==typeof t?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev();}_$Ev(){this._$ES=new Promise(t=>this.enableUpdating=t),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(t=>t(this));}addController(t){(this._$EO??=new Set).add(t),void 0!==this.renderRoot&&this.isConnected&&t.hostConnected?.();}removeController(t){this._$EO?.delete(t);}_$E_(){const t=new Map,s=this.constructor.elementProperties;for(const i of s.keys())this.hasOwnProperty(i)&&(t.set(i,this[i]),delete this[i]);t.size>0&&(this._$Ep=t);}createRenderRoot(){const t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return S$1(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(t=>t.hostConnected?.());}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach(t=>t.hostDisconnected?.());}attributeChangedCallback(t,s,i){this._$AK(t,i);}_$ET(t,s){const i=this.constructor.elementProperties.get(t),e=this.constructor._$Eu(t,i);if(void 0!==e&&!0===i.reflect){const h=(void 0!==i.converter?.toAttribute?i.converter:u$1).toAttribute(s,i.type);this._$Em=t,null==h?this.removeAttribute(e):this.setAttribute(e,h),this._$Em=null;}}_$AK(t,s){const i=this.constructor,e=i._$Eh.get(t);if(void 0!==e&&this._$Em!==e){const t=i.getPropertyOptions(e),h="function"==typeof t.converter?{fromAttribute:t.converter}:void 0!==t.converter?.fromAttribute?t.converter:u$1;this._$Em=e;const r=h.fromAttribute(s,t.type);this[e]=r??this._$Ej?.get(e)??r,this._$Em=null;}}requestUpdate(t,s,i,e=!1,h){if(void 0!==t){const r=this.constructor;if(!1===e&&(h=this[t]),i??=r.getPropertyOptions(t),!((i.hasChanged??f$1)(h,s)||i.useDefault&&i.reflect&&h===this._$Ej?.get(t)&&!this.hasAttribute(r._$Eu(t,i))))return;this.C(t,s,i);}!1===this.isUpdatePending&&(this._$ES=this._$EP());}C(t,s,{useDefault:i,reflect:e,wrapped:h},r){i&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,r??s??this[t]),!0!==h||void 0!==r)||(this._$AL.has(t)||(this.hasUpdated||i||(s=void 0),this._$AL.set(t,s)),!0===e&&this._$Em!==t&&(this._$Eq??=new Set).add(t));}async _$EP(){this.isUpdatePending=!0;try{await this._$ES;}catch(t){Promise.reject(t);}const t=this.scheduleUpdate();return null!=t&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[t,s]of this._$Ep)this[t]=s;this._$Ep=void 0;}const t=this.constructor.elementProperties;if(t.size>0)for(const[s,i]of t){const{wrapped:t}=i,e=this[s];!0!==t||this._$AL.has(s)||void 0===e||this.C(s,void 0,i,e);}}let t=!1;const s=this._$AL;try{t=this.shouldUpdate(s),t?(this.willUpdate(s),this._$EO?.forEach(t=>t.hostUpdate?.()),this.update(s)):this._$EM();}catch(s){throw t=!1,this._$EM(),s}t&&this._$AE(s);}willUpdate(t){}_$AE(t){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(t)),this.updated(t);}_$EM(){this._$AL=new Map,this.isUpdatePending=!1;}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return !0}update(t){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM();}updated(t){}firstUpdated(t){}};y$1.elementStyles=[],y$1.shadowRootOptions={mode:"open"},y$1[d$1("elementProperties")]=new Map,y$1[d$1("finalized")]=new Map,p$1?.({ReactiveElement:y$1}),(a$1.reactiveElementVersions??=[]).push("2.1.2");
-
-/**
- * @license
- * Copyright 2017 Google LLC
- * SPDX-License-Identifier: BSD-3-Clause
- */
-const t=globalThis,i$1=t=>t,s$1=t.trustedTypes,e=s$1?s$1.createPolicy("lit-html",{createHTML:t=>t}):void 0,h="$lit$",o$1=`lit$${Math.random().toFixed(9).slice(2)}$`,n="?"+o$1,r=`<${n}>`,l=document,c=()=>l.createComment(""),a=t=>null===t||"object"!=typeof t&&"function"!=typeof t,u=Array.isArray,d=t=>u(t)||"function"==typeof t?.[Symbol.iterator],f="[ \t\n\f\r]",v=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,_=/-->/g,m=/>/g,p=RegExp(`>|${f}(?:([^\\s"'>=/]+)(${f}*=${f}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),g=/'/g,$=/"/g,y=/^(?:script|style|textarea|title)$/i,x=t=>(i,...s)=>({_$litType$:t,strings:i,values:s}),b=x(1),E=Symbol.for("lit-noChange"),A=Symbol.for("lit-nothing"),C=new WeakMap,P=l.createTreeWalker(l,129);function V(t,i){if(!u(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==e?e.createHTML(i):i}const N=(t,i)=>{const s=t.length-1,e=[];let n,l=2===i?"<svg>":3===i?"<math>":"",c=v;for(let i=0;i<s;i++){const s=t[i];let a,u,d=-1,f=0;for(;f<s.length&&(c.lastIndex=f,u=c.exec(s),null!==u);)f=c.lastIndex,c===v?"!--"===u[1]?c=_:void 0!==u[1]?c=m:void 0!==u[2]?(y.test(u[2])&&(n=RegExp("</"+u[2],"g")),c=p):void 0!==u[3]&&(c=p):c===p?">"===u[0]?(c=n??v,d=-1):void 0===u[1]?d=-2:(d=c.lastIndex-u[2].length,a=u[1],c=void 0===u[3]?p:'"'===u[3]?$:g):c===$||c===g?c=p:c===_||c===m?c=v:(c=p,n=void 0);const x=c===p&&t[i+1].startsWith("/>")?" ":"";l+=c===v?s+r:d>=0?(e.push(a),s.slice(0,d)+h+s.slice(d)+o$1+x):s+o$1+(-2===d?i:x);}return [V(t,l+(t[s]||"<?>")+(2===i?"</svg>":3===i?"</math>":"")),e]};class S{constructor({strings:t,_$litType$:i},e){let r;this.parts=[];let l=0,a=0;const u=t.length-1,d=this.parts,[f,v]=N(t,i);if(this.el=S.createElement(f,e),P.currentNode=this.el.content,2===i||3===i){const t=this.el.content.firstChild;t.replaceWith(...t.childNodes);}for(;null!==(r=P.nextNode())&&d.length<u;){if(1===r.nodeType){if(r.hasAttributes())for(const t of r.getAttributeNames())if(t.endsWith(h)){const i=v[a++],s=r.getAttribute(t).split(o$1),e=/([.?@])?(.*)/.exec(i);d.push({type:1,index:l,name:e[2],strings:s,ctor:"."===e[1]?I:"?"===e[1]?L:"@"===e[1]?z:H}),r.removeAttribute(t);}else t.startsWith(o$1)&&(d.push({type:6,index:l}),r.removeAttribute(t));if(y.test(r.tagName)){const t=r.textContent.split(o$1),i=t.length-1;if(i>0){r.textContent=s$1?s$1.emptyScript:"";for(let s=0;s<i;s++)r.append(t[s],c()),P.nextNode(),d.push({type:2,index:++l});r.append(t[i],c());}}}else if(8===r.nodeType)if(r.data===n)d.push({type:2,index:l});else {let t=-1;for(;-1!==(t=r.data.indexOf(o$1,t+1));)d.push({type:7,index:l}),t+=o$1.length-1;}l++;}}static createElement(t,i){const s=l.createElement("template");return s.innerHTML=t,s}}function M(t,i,s=t,e){if(i===E)return i;let h=void 0!==e?s._$Co?.[e]:s._$Cl;const o=a(i)?void 0:i._$litDirective$;return h?.constructor!==o&&(h?._$AO?.(!1),void 0===o?h=void 0:(h=new o(t),h._$AT(t,s,e)),void 0!==e?(s._$Co??=[])[e]=h:s._$Cl=h),void 0!==h&&(i=M(t,h._$AS(t,i.values),h,e)),i}class R{constructor(t,i){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=i;}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){const{el:{content:i},parts:s}=this._$AD,e=(t?.creationScope??l).importNode(i,!0);P.currentNode=e;let h=P.nextNode(),o=0,n=0,r=s[0];for(;void 0!==r;){if(o===r.index){let i;2===r.type?i=new k(h,h.nextSibling,this,t):1===r.type?i=new r.ctor(h,r.name,r.strings,this,t):6===r.type&&(i=new Z(h,this,t)),this._$AV.push(i),r=s[++n];}o!==r?.index&&(h=P.nextNode(),o++);}return P.currentNode=l,e}p(t){let i=0;for(const s of this._$AV)void 0!==s&&(void 0!==s.strings?(s._$AI(t,s,i),i+=s.strings.length-2):s._$AI(t[i])),i++;}}class k{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,i,s,e){this.type=2,this._$AH=A,this._$AN=void 0,this._$AA=t,this._$AB=i,this._$AM=s,this.options=e,this._$Cv=e?.isConnected??!0;}get parentNode(){let t=this._$AA.parentNode;const i=this._$AM;return void 0!==i&&11===t?.nodeType&&(t=i.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,i=this){t=M(this,t,i),a(t)?t===A||null==t||""===t?(this._$AH!==A&&this._$AR(),this._$AH=A):t!==this._$AH&&t!==E&&this._(t):void 0!==t._$litType$?this.$(t):void 0!==t.nodeType?this.T(t):d(t)?this.k(t):this._(t);}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t));}_(t){this._$AH!==A&&a(this._$AH)?this._$AA.nextSibling.data=t:this.T(l.createTextNode(t)),this._$AH=t;}$(t){const{values:i,_$litType$:s}=t,e="number"==typeof s?this._$AC(t):(void 0===s.el&&(s.el=S.createElement(V(s.h,s.h[0]),this.options)),s);if(this._$AH?._$AD===e)this._$AH.p(i);else {const t=new R(e,this),s=t.u(this.options);t.p(i),this.T(s),this._$AH=t;}}_$AC(t){let i=C.get(t.strings);return void 0===i&&C.set(t.strings,i=new S(t)),i}k(t){u(this._$AH)||(this._$AH=[],this._$AR());const i=this._$AH;let s,e=0;for(const h of t)e===i.length?i.push(s=new k(this.O(c()),this.O(c()),this,this.options)):s=i[e],s._$AI(h),e++;e<i.length&&(this._$AR(s&&s._$AB.nextSibling,e),i.length=e);}_$AR(t=this._$AA.nextSibling,s){for(this._$AP?.(!1,!0,s);t!==this._$AB;){const s=i$1(t).nextSibling;i$1(t).remove(),t=s;}}setConnected(t){void 0===this._$AM&&(this._$Cv=t,this._$AP?.(t));}}class H{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,i,s,e,h){this.type=1,this._$AH=A,this._$AN=void 0,this.element=t,this.name=i,this._$AM=e,this.options=h,s.length>2||""!==s[0]||""!==s[1]?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=A;}_$AI(t,i=this,s,e){const h=this.strings;let o=!1;if(void 0===h)t=M(this,t,i,0),o=!a(t)||t!==this._$AH&&t!==E,o&&(this._$AH=t);else {const e=t;let n,r;for(t=h[0],n=0;n<h.length-1;n++)r=M(this,e[s+n],i,n),r===E&&(r=this._$AH[n]),o||=!a(r)||r!==this._$AH[n],r===A?t=A:t!==A&&(t+=(r??"")+h[n+1]),this._$AH[n]=r;}o&&!e&&this.j(t);}j(t){t===A?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"");}}class I extends H{constructor(){super(...arguments),this.type=3;}j(t){this.element[this.name]=t===A?void 0:t;}}class L extends H{constructor(){super(...arguments),this.type=4;}j(t){this.element.toggleAttribute(this.name,!!t&&t!==A);}}class z extends H{constructor(t,i,s,e,h){super(t,i,s,e,h),this.type=5;}_$AI(t,i=this){if((t=M(this,t,i,0)??A)===E)return;const s=this._$AH,e=t===A&&s!==A||t.capture!==s.capture||t.once!==s.once||t.passive!==s.passive,h=t!==A&&(s===A||e);e&&this.element.removeEventListener(this.name,this,s),h&&this.element.addEventListener(this.name,this,t),this._$AH=t;}handleEvent(t){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t);}}class Z{constructor(t,i,s){this.element=t,this.type=6,this._$AN=void 0,this._$AM=i,this.options=s;}get _$AU(){return this._$AM._$AU}_$AI(t){M(this,t);}}const B=t.litHtmlPolyfillSupport;B?.(S,k),(t.litHtmlVersions??=[]).push("3.3.3");const D=(t,i,s)=>{const e=s?.renderBefore??i;let h=e._$litPart$;if(void 0===h){const t=s?.renderBefore??null;e._$litPart$=h=new k(i.insertBefore(c(),t),t,void 0,s??{});}return h._$AI(t),h};
-
-/**
- * @license
- * Copyright 2017 Google LLC
- * SPDX-License-Identifier: BSD-3-Clause
- */const s=globalThis;class i extends y$1{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0;}createRenderRoot(){const t=super.createRenderRoot();return this.renderOptions.renderBefore??=t.firstChild,t}update(t){const r=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=D(r,this.renderRoot,this.renderOptions);}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0);}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1);}render(){return E}}i._$litElement$=!0,i["finalized"]=!0,s.litElementHydrateSupport?.({LitElement:i});const o=s.litElementPolyfillSupport;o?.({LitElement:i});(s.litElementVersions??=[]).push("4.2.2");
-
-var en = {
-  no_data: "No data available for the day – are we still waiting for the prices?",
-  no_data_attributes: "Your entity has no data attributes - see the readme",
-  no_data_prices: "Your entity has no prices in the correct format - see the readme",
-  missing_price: "Select a price sensor in the card editor.",
-  label_today_price: "Today's price",
-  label_time_nextDay: "Price range",
-  label_average_price: "Average Price",
-  label_price: "Price",
-  label_day: "Day",
-  label_start: "Start",
-  label_end: "End",
-  label_duration: "Duration",
-  label_name: "Name",
-  unit_cent: "Cent",
-  label_tomorrow_price: "Tomorrow's price",
-  label_current_price: "Current price",
-  label_cheapest_window: "Cheapest {hours} hours",
-  label_cheap: "Cheap",
-  label_normal: "Normal",
-  label_expensive: "Expensive",
-  editor_theme_light: "Light",
-  editor_theme_dark: "Dark",
-  editor_theme_system: "System",
-  editor_price_label: "Price sensor",
-  editor_price_desc: "Compatible dynamic-price sensors are detected automatically; otherwise select one with hourly or quarter-hourly price data.",
-  editor_window_hours_label: "Cheapest window (hours)",
-  editor_window_hours_desc: "Number of consecutive hours used to find the cheapest period",
-  editor_average_label: "Optional: Average value",
-  editor_average_desc: "Number (e.g. 0.225) indicating the average price (optional)",
-  editor_theme_label: "Theme",
-  editor_theme_desc: "Display mode of the card.",
-  editor_start_today: "Today",
-  editor_start_tomorrow: "Tomorrow",
-  editor_start_yesterday: "Yesterday",
-  editor_start_view_label: "Start View",
-  editor_start_view_desc: "The view that should be displayed by default",
-  editor_view_mode_label: "View Mode",
-  editor_view_timeline: "Timeline",
-  editor_view_bar: "Bar",
-  editor_view_blocks: "Blocks",
-  editor_view_circle: "Circle",
-  editor_view_graph: "Graph",
-  editor_slider_label: "Slider",
-  editor_slider_desc: "Show a slider to navigate through time slots",
-  editor_graph_hours_label: "Graph Period (Hours)",
-  editor_graph_hours_desc: "How many upcoming hours should be shown in graph view",
-  editor_graph_start_from_label: "Graph from Now",
-  editor_graph_start_from_desc: "When enabled the graph starts from now instead of local midnight",
-  editor_graph_start_now: "Now",
-  editor_currency_label: "Currency",
-  editor_currency_desc: "Specify a custom currency",
-  editor_color_scheme_label: "Color Scheme",
-  editor_color_scheme_desc: "Choose how prices are colored",
-  editor_gradient_fill_label: "Gradient Fill",
-  editor_gradient_fill_desc: "Show a colored gradient fill under the graph line",
-  editor_day_switch_label: "Day Switch",
-  editor_day_switch_desc: "Shows or hides the day switch",
-  editor_cheap_times_label: "Cheap Times",
-  editor_cheap_times_desc: "Display of cheap time intervals",
-  editor_cheapest_hour_color_label: "Cheapest Hour Color",
-  editor_cheapest_hour_color_desc: "Optional CSS color for cheap-time highlighting in graph view (e.g. #00c896)",
-  editor_display_settings: "Display Settings",
-  editor_price_settings: "Price Settings",
-  editor_navigation_settings: "Period Settings",
-  editor_price_optimization: "Price Optimization",
-  editor_appearance_settings: "Appearance",
-};
-
-var de = {
-  no_data: "Keine Daten für den Tag vorhanden – warten wir noch auf die Preise?",
-  no_data_attributes: "Deine Entität hat kein data-Attributes - siehe readme",
-  no_data_prices: "Deine Entität hat keine Preise im richtigen Format - siehe readme",
-  missing_price: "Wähle einen Preissensor im Karteneditor aus.",
-  label_today_price: "Heutiger Preis",
-  label_time_nextDay: "Preisspanne",
-  unit_cent: "Cent",
-  label_tomorrow_price: "Morgiger Preis",
-  label_current_price: "Aktueller Strompreis",
-  label_cheapest_window: "Günstigste {hours} Stunden",
-  label_cheap: "Günstig",
-  label_normal: "Normal",
-  label_expensive: "Teuer",
-  label_average_price: "Durchschnittspreis",
-  label_price: "Preis",
-  label_day: "Tag",
-  label_start: "Start",
-  label_end: "Ende",
-  label_duration: "Dauer",
-  label_name: "Name",
-  editor_theme_light: "Hell",
-  editor_theme_dark: "Dunkel",
-  editor_theme_system: "System",
-  editor_price_label: "Preis-Sensor",
-  editor_price_desc: "Kompatible dynamische Preissensoren werden automatisch erkannt; andernfalls einen Sensor mit Stunden- oder Viertelstundenpreisen auswählen.",
-  editor_average_label: "Optional: Durchschnittswert",
-  editor_average_desc: "Zahl (z.B. 0.225), die den Durchschnitts-Preis angibt (optional)",
-  editor_theme_label: "Thema",
-  editor_theme_desc: "Darstellungsmodus der Karte.",
-  editor_start_today: "Heute",
-  editor_start_tomorrow: "Morgen",
-  editor_start_yesterday: "Gestern",
-  editor_start_view_label: "Start-Ansicht",
-  editor_start_view_desc: "Ansicht welche standardmäßig angezeigt werden soll",
-  editor_view_mode_label: "Ansicht-Modus",
-  editor_view_timeline: "Zeitleiste",
-  editor_view_bar: "Balken",
-  editor_view_blocks: "Blöcke",
-  editor_view_circle: "Kreis",
-  editor_view_graph: "Diagramm",
-  editor_currency_label: "Währung",
-  editor_currency_desc: "Eigene Währung angeben",
-  editor_color_scheme_label: "Farbschema",
-  editor_color_scheme_desc: "Wählen Sie, wie Preise eingefärbt werden",
-  editor_gradient_fill_label: "Farbverlauf-Füllung",
-  editor_gradient_fill_desc: "Zeigt eine farbige Verlaufsfüllung unter der Diagrammlinie",
-  editor_day_switch_label: "Tag Umschalter",
-  editor_day_switch_desc: "Blendet den Tag Umschalter ein oder aus",
-  editor_slider_label: "Schieberegler",
-  editor_slider_desc: "Zeigt einen Schieberegler zur Navigation durch Zeitfenster",
-  editor_cheap_times_label: "Günstige Zeiten",
-  editor_cheap_times_desc: "Anzeige günstiger Zeitintervalle",
-  editor_display_settings: "Anzeigeeinstellungen",
-  editor_price_settings: "Preiseinstellungen",
-  editor_navigation_settings: "Zeitraumeinstellungen",
-  editor_price_optimization: "Preisoptimierung",
-  editor_appearance_settings: "Erscheinungsbild",
-};
-
-var es = {
-  no_data: "No hay datos disponibles para el día – ¿esperamos los precios?",
-  no_data_attributes: "Tu entidad no tiene atributos de datos - consulta el readme",
-  no_data_prices: "Tu entidad no tiene precios en el formato correcto - consulta el readme",
-  missing_price: "Selecciona un sensor de precio en el editor de tarjetas.",
-  label_today_price: "Precio de hoy",
-  label_time_nextDay: "Rango de precios",
-  label_average_price: "Precio medio",
-  label_price: "Precio",
-  label_day: "Día",
-  label_start: "Inicio",
-  label_end: "Fin",
-  label_duration: "Duración",
-  label_name: "Nombre",
-  unit_cent: "Céntimos",
-  label_tomorrow_price: "Precio de mañana",
-  label_current_price: "Precio actual de la electricidad",
-  label_cheapest_window: "Horas más baratas: {hours}",
-  label_cheap: "Económico",
-  label_normal: "Normal",
-  label_expensive: "Caro",
-  editor_theme_light: "Claro",
-  editor_theme_dark: "Oscuro",
-  editor_theme_system: "Sistema",
-  editor_price_label: "Sensor de precio",
-  editor_price_desc: "Los sensores de precios dinámicos compatibles se detectan automáticamente; si no hay ninguno, selecciona uno con datos horarios o de cuarto de hora.",
-  editor_average_label: "Opcional: Valor promedio",
-  editor_average_desc: "Número (p. ej. 0.225) que indica el precio medio (opcional)",
-  editor_theme_label: "Tema",
-  editor_theme_desc: "Modo de visualización de la tarjeta.",
-  editor_start_today: "Hoy",
-  editor_start_tomorrow: "Mañana",
-  editor_start_yesterday: "Ayer",
-  editor_start_view_label: "Vista inicial",
-  editor_start_view_desc: "Vista que se mostrará por defecto",
-  editor_view_mode_label: "Modo de vista",
-  editor_view_timeline: "Línea de tiempo",
-  editor_view_bar: "Barras",
-  editor_view_blocks: "Bloques",
-  editor_view_circle: "Círculo",
-  editor_view_graph: "Gráfico",
-  editor_slider_label: "Control deslizante",
-  editor_slider_desc: "Mostrar un control deslizante para navegar por las franjas horarias",
-  editor_currency_label: "Moneda",
-  editor_currency_desc: "Especifique una moneda personalizada",
-  editor_color_scheme_label: "Esquema de colores",
-  editor_color_scheme_desc: "Elija cómo se colorean los precios",
-  editor_gradient_fill_label: "Relleno degradado",
-  editor_gradient_fill_desc: "Mostrar un relleno degradado de color bajo la línea del gráfico",
-  editor_day_switch_label: "Conmutador de día",
-  editor_day_switch_desc: "Muestra u oculta el conmutador de día",
-  editor_cheap_times_label: "Tiempos económicos",
-  editor_cheap_times_desc: "Visualización de intervalos de tiempo económicos",
-  editor_display_settings: "Configuración de visualización",
-  editor_price_settings: "Ajustes de precios",
-  editor_navigation_settings: "Configuración de período",
-  editor_price_optimization: "Optimización de precios",
-  editor_appearance_settings: "Apariencia",
-};
-
-var fr = {
-  no_data: "Aucune donnée disponible pour la journée – attendons les prix ?",
-  no_data_attributes: "Votre entité n'a pas d'attributs de données - voir le readme",
-  no_data_prices: "Votre entité n'a pas de prix au format correct - voir le readme",
-  missing_price: "Sélectionnez un capteur de prix dans l’éditeur de cartes.",
-  label_today_price: "Prix du jour",
-  label_time_nextDay: "Plage de prix",
-  label_average_price: "Prix moyen",
-  label_price: "Prix",
-  label_day: "Jour",
-  label_start: "Début",
-  label_end: "Fin",
-  label_duration: "Durée",
-  label_name: "Nom",
-  unit_cent: "Centimes",
-  label_tomorrow_price: "Prix de demain",
-  label_current_price: "Prix actuel de l'électricité",
-  label_cheapest_window: "Période la moins chère : {hours} h",
-  label_cheap: "Bas",
-  label_normal: "Normal",
-  label_expensive: "Élevé",
-  editor_theme_light: "Clair",
-  editor_theme_dark: "Sombre",
-  editor_theme_system: "Système",
-  editor_price_label: "Capteur de prix",
-  editor_price_desc: "Les capteurs de prix dynamiques compatibles sont détectés automatiquement ; sinon, sélectionnez un capteur avec des prix horaires ou par quart d’heure.",
-  editor_average_label: "Optionnel : Valeur moyenne",
-  editor_average_desc: "Nombre (p. ex. 0.225) indiquant le prix moyen (optionnel)",
-  editor_theme_label: "Thème",
-  editor_theme_desc: "Mode d’affichage de la carte.",
-  editor_start_today: "Aujourd’hui",
-  editor_start_tomorrow: "Demain",
-  editor_start_yesterday: "Hier",
-  editor_start_view_label: "Vue de démarrage",
-  editor_start_view_desc: "Vue à afficher par défaut",
-  editor_view_mode_label: "Mode d'affichage",
-  editor_view_timeline: "Chronologie",
-  editor_view_bar: "Barres",
-  editor_view_blocks: "Blocs",
-  editor_view_circle: "Cercle",
-  editor_view_graph: "Graphique",
-  editor_slider_label: "Curseur",
-  editor_slider_desc: "Afficher un curseur pour naviguer dans les créneaux horaires",
-  editor_currency_label: "Monnaie",
-  editor_currency_desc: "Indiquez une devise personnalisée",
-  editor_color_scheme_label: "Schéma de couleurs",
-  editor_color_scheme_desc: "Choisissez comment les prix sont colorés",
-  editor_gradient_fill_label: "Remplissage en dégradé",
-  editor_gradient_fill_desc: "Afficher un remplissage coloré en dégradé sous la ligne du graphique",
-  editor_day_switch_label: "Commutateur de jour",
-  editor_day_switch_desc: "Affiche ou masque le commutateur de jour",
-  editor_cheap_times_label: "Heures avantageuses",
-  editor_cheap_times_desc: "Affichage des intervalles horaires avantageux",
-  editor_display_settings: "Paramètres d'affichage",
-  editor_price_settings: "Paramètres de prix",
-  editor_navigation_settings: "Paramètres de période",
-  editor_price_optimization: "Optimisation des prix",
-  editor_appearance_settings: "Apparence",
-};
-
-var da = {
-  no_data: "Ingen data for dagen – venter vi stadig på priserne?",
-  no_data_attributes: "Din enhed har ingen data-attributter – se readme",
-  no_data_prices: "Din enhed har ingen priser i det rigtige format – se readme",
-  missing_price: "Vælg en prissensor i korteditoren.",
-  label_today_price: "Dagens pris",
-  label_time_nextDay: "Tidsinterval",
-  unit_cent: "Cent",
-  label_tomorrow_price: "Morgendagens pris",
-  label_current_price: "Aktuel elpris",
-  label_cheapest_window: "Billigste {hours} timer",
-  label_cheap: "Billig",
-  label_normal: "Normal",
-  label_expensive: "Dyr",
-  label_average_price: "Gennemsnitspris",
-  label_price: "Pris",
-  label_day: "Dag",
-  label_start: "Start",
-  label_end: "Slut",
-  label_duration: "Varighed",
-  label_name: "Navn",
-  editor_theme_light: "Lyst",
-  editor_theme_dark: "Mørkt",
-  editor_theme_system: "System",
-  editor_price_label: "Pris-sensor",
-  editor_price_desc: "Kompatible dynamiske prissensorer registreres automatisk; ellers vælg en sensor med time- eller kvarterspriser.",
-  editor_average_label: "Valgfrit: Gennemsnitsværdi",
-  editor_average_desc: "Tal (f.eks. 0.225), der angiver gennemsnitsprisen (valgfrit)",
-  editor_theme_label: "Tema",
-  editor_theme_desc: "Visningstilstand for kortet.",
-  editor_start_today: "I dag",
-  editor_start_tomorrow: "I morgen",
-  editor_start_yesterday: "I går",
-  editor_start_view_label: "Startvisning",
-  editor_start_view_desc: "Visning, der vises som standard",
-  editor_view_mode_label: "Visningstilstand",
-  editor_view_timeline: "Tidslinje",
-  editor_view_bar: "Søjler",
-  editor_view_blocks: "Blokke",
-  editor_view_circle: "Cirkel",
-  editor_view_graph: "Graf",
-  editor_currency_label: "Valuta",
-  editor_currency_desc: "Angiv egen valuta",
-  editor_color_scheme_label: "Farveskema",
-  editor_color_scheme_desc: "Vælg hvordan priser farves",
-  editor_gradient_fill_label: "Gradientfyldning",
-  editor_gradient_fill_desc: "Vis en farvet gradientfyldning under graflinjen",
-  editor_day_switch_label: "Dagskifter",
-  editor_day_switch_desc: "Viser eller skjuler dagskifteren",
-  editor_slider_label: "Skyder",
-  editor_slider_desc: "Vis en skyder til at navigere gennem tidsrum",
-  editor_cheap_times_label: "Billige tider",
-  editor_cheap_times_desc: "Visning af billige tidsintervaller",
-  editor_display_settings: "Visningsindstillinger",
-  editor_price_settings: "Prisindstillinger",
-  editor_navigation_settings: "Periodeindstillinger",
-  editor_price_optimization: "Prisoptimering",
-  editor_appearance_settings: "Udseende",
-};
-
-var nl = {
-  no_data: "Geen gegevens voor vandaag – wachten we nog op de prijzen?",
-  no_data_attributes: "Je entiteit heeft geen data-attributen – zie readme",
-  no_data_prices: "Je entiteit heeft geen prijzen in het juiste formaat – zie readme",
-  missing_price: "Selecteer een prijssensor in de kaarteditor.",
-  label_today_price: "Prijs van vandaag",
-  label_time_nextDay: "Tijdsperiode",
-  unit_cent: "Cent",
-  label_tomorrow_price: "Prijs van morgen",
-  label_current_price: "Actuele stroomprijs",
-  label_cheapest_window: "Goedkoopste {hours} uur",
-  label_cheap: "Goedkoop",
-  label_normal: "Normaal",
-  label_expensive: "Duur",
-  label_average_price: "Gemiddelde prijs",
-  label_price: "Prijs",
-  label_day: "Dag",
-  label_start: "Start",
-  label_end: "Einde",
-  label_duration: "Duur",
-  label_name: "Naam",
-  editor_theme_light: "Licht",
-  editor_theme_dark: "Donker",
-  editor_theme_system: "Systeem",
-  editor_price_label: "Prijs-sensor",
-  editor_price_desc: "Geschikte dynamische prijssensoren worden automatisch herkend; kies anders een sensor met uur- of kwartierprijzen.",
-  editor_window_hours_label: "Goedkoopste periode (uren)",
-  editor_window_hours_desc: "Aantal opeenvolgende uren om de goedkoopste periode te bepalen",
-  editor_average_label: "Optioneel: Gemiddelde waarde",
-  editor_average_desc: "Getal (bijv. 0.225) dat de gemiddelde prijs aangeeft (optioneel)",
-  editor_theme_label: "Thema",
-  editor_theme_desc: "Weergavemodus van de kaart.",
-  editor_start_today: "Vandaag",
-  editor_start_tomorrow: "Morgen",
-  editor_start_yesterday: "Gisteren",
-  editor_start_view_label: "Startweergave",
-  editor_start_view_desc: "Weergave die standaard wordt getoond",
-  editor_view_mode_label: "Weergavemodus",
-  editor_view_timeline: "Tijdlijn",
-  editor_view_bar: "Balk",
-  editor_view_blocks: "Blokken",
-  editor_view_circle: "Cirkel",
-  editor_view_graph: "Grafiek",
-  editor_slider_label: "Schuifregelaar",
-  editor_slider_desc: "Toon een schuifregelaar om door tijdsloten te navigeren",
-  editor_currency_label: "Valuta",
-    editor_graph_hours_label: "Grafiekperiode (uren)",
-    editor_graph_hours_desc: "Hoeveel komende uren moeten worden getoond in de grafiekweergave",
-  editor_graph_start_from_label: "Grafiek vanaf nu",
-  editor_graph_start_from_desc: "Wanneer ingeschakeld begint de grafiek vanaf nu in plaats van middernacht",
-  editor_graph_start_now: "Nu",
-  editor_graph_start_midnight: "Middernacht",
-  editor_currency_desc: "Eigen valuta opgeven",
-  editor_color_scheme_label: "Kleurenschema",
-  editor_color_scheme_desc: "Kies hoe prijzen worden gekleurd",
-  editor_gradient_fill_label: "Verloop vulling",
-  editor_gradient_fill_desc: "Toon een gekleurde verloop vulling onder de grafieklijn",
-  editor_day_switch_label: "Dagwisselaar",
-  editor_day_switch_desc: "Toont of verbergt de dagwisselaar",
-  editor_cheap_times_label: "Goedkope tijden",
-  editor_cheap_times_desc: "Weergave van goedkope tijdsintervallen",
-  editor_display_settings: "Weergave-instellingen",
-  editor_price_settings: "Prijsinstellingen",
-  editor_navigation_settings: "Periode-instellingen",
-  editor_price_optimization: "Prijsoptimalisatie",
-  editor_appearance_settings: "Uiterlijk",
-};
-
-var no = {
-  no_data: "Ingen data for dagen – venter vi fortsatt på prisene?",
-  no_data_attributes: "Enheten din har ingen data-attributter – se readme",
-  no_data_prices: "Enheten din har ingen priser i riktig format – se readme",
-  missing_price: "Velg en prissensor i kortredigereren.",
-  label_today_price: "Dagens pris",
-  label_time_nextDay: "Tidsintervall",
-  unit_cent: "Cent",
-  label_tomorrow_price: "Morgendagens pris",
-  label_current_price: "Gjeldende strømpris",
-  label_cheapest_window: "Billigste {hours} timer",
-  label_cheap: "Billig",
-  label_normal: "Normal",
-  label_expensive: "Dyr",
-  label_average_price: "Gjennomsnittspris",
-  label_price: "Pris",
-  label_day: "Dag",
-  label_start: "Start",
-  label_end: "Slutt",
-  label_duration: "Varighet",
-  label_name: "Navn",
-  editor_theme_light: "Lyst",
-  editor_theme_dark: "Mørkt",
-  editor_theme_system: "System",
-  editor_price_label: "Pris-sensor",
-  editor_price_desc: "Kompatible dynamiske prissensorer oppdages automatisk; ellers velg en sensor med time- eller kvarterspriser.",
-  editor_average_label: "Valgfritt: Gjennomsnittsverdi",
-  editor_average_desc: "Tall (f.eks. 0.225) som viser gjennomsnittsprisen (valgfritt)",
-  editor_theme_label: "Tema",
-  editor_theme_desc: "Visningsmodus for kortet.",
-  editor_start_today: "I dag",
-  editor_start_tomorrow: "I morgen",
-  editor_start_yesterday: "I går",
-  editor_start_view_label: "Startvisning",
-  editor_start_view_desc: "Visningen som vises som standard",
-  editor_view_mode_label: "Visningsmodus",
-  editor_view_timeline: "Tidslinje",
-  editor_view_bar: "Stolper",
-  editor_view_blocks: "Blokker",
-  editor_view_circle: "Sirkel",
-  editor_view_graph: "Graf",
-  editor_currency_label: "Valuta",
-  editor_currency_desc: "Angi egen valuta",
-  editor_color_scheme_label: "Fargeskjema",
-  editor_color_scheme_desc: "Velg hvordan priser farges",
-  editor_gradient_fill_label: "Gradientfylling",
-  editor_gradient_fill_desc: "Vis en farget gradientfylling under graflinjen",
-  editor_day_switch_label: "Dagveksler",
-  editor_day_switch_desc: "Viser eller skjuler dagveksleren",
-  editor_slider_label: "Glidebryter",
-  editor_slider_desc: "Vis en glidebryter for å navigere gjennom tidsrom",
-  editor_cheap_times_label: "Billige tider",
-  editor_cheap_times_desc: "Visning av billige tidsintervaller",
-  editor_display_settings: "Visningsinnstillinger",
-  editor_price_settings: "Prisinnstillinger",
-  editor_navigation_settings: "Periodeinnstillinger",
-  editor_price_optimization: "Prisoptimalisering",
-  editor_appearance_settings: "Utseende",
-};
-
-var sv = {
-  no_data: "Inga data för dagen – vi väntar fortfarande på priserna?",
-  no_data_attributes: "Din entitet har inga data-attribut – se readme",
-  no_data_prices: "Din entitet har inga priser i rätt format – se readme",
-  missing_price: "Välj en prissensor i kortredigeraren.",
-  label_today_price: "Dagens pris",
-  label_time_nextDay: "Tidsintervall",
-  unit_cent: "Cent",
-  label_tomorrow_price: "Morgondagens pris",
-  label_current_price: "Aktuellt elpris",
-  label_cheapest_window: "Billigaste {hours} timmar",
-  label_cheap: "Billigt",
-  label_normal: "Normalt",
-  label_expensive: "Dyrt",
-  label_average_price: "Genomsnittspris",
-  label_price: "Pris",
-  label_day: "Dag",
-  label_start: "Start",
-  label_end: "Slut",
-  label_duration: "Varaktighet",
-  label_name: "Namn",
-  editor_theme_light: "Ljus",
-  editor_theme_dark: "Mörk",
-  editor_theme_system: "System",
-  editor_price_label: "Pris-sensor",
-  editor_price_desc: "Kompatibla dynamiska prissensorer identifieras automatiskt; välj annars en sensor med tim- eller kvartpriser.",
-  editor_average_label: "Valfritt: Genomsnittsvärde",
-  editor_average_desc: "Tal (t.ex. 0.225) som anger genomsnittspriset (valfritt)",
-  editor_theme_label: "Tema",
-  editor_theme_desc: "Visningsläge för kortet.",
-  editor_start_today: "Idag",
-  editor_start_tomorrow: "Imorgon",
-  editor_start_yesterday: "Igår",
-  editor_start_view_label: "Startvy",
-  editor_start_view_desc: "Vy som visas som standard",
-  editor_view_mode_label: "Visningsläge",
-  editor_view_timeline: "Tidslinje",
-  editor_view_bar: "Staplar",
-  editor_view_blocks: "Block",
-  editor_view_circle: "Cirkel",
-  editor_view_graph: "Diagram",
-  editor_currency_label: "Valuta",
-  editor_currency_desc: "Ange egen valuta",
-  editor_color_scheme_label: "Färgschema",
-  editor_color_scheme_desc: "Välj hur priser färgläggs",
-  editor_gradient_fill_label: "Gradientfyllning",
-  editor_gradient_fill_desc: "Visa en färgad gradientfyllning under graflinjen",
-  editor_day_switch_label: "Dagsväxlare",
-  editor_day_switch_desc: "Visar eller döljer dagsväxlaren",
-  editor_slider_label: "Skjutreglage",
-  editor_slider_desc: "Visa ett skjutreglage för att navigera genom tidsperioder",
-  editor_cheap_times_label: "Billiga tider",
-  editor_cheap_times_desc: "Visning av billiga tidsintervaller",
-  editor_display_settings: "Visningsinställningar",
-  editor_price_settings: "Prisinställningar",
-  editor_navigation_settings: "Periodinställningar",
-  editor_price_optimization: "Prisoptimering",
-  editor_appearance_settings: "Utseende",
-};
-
-function getRawPriceData(attributes) {
-  const source = attributes ?? {};
-  if (Array.isArray(source.data)) return source.data;
-  if (Array.isArray(source.prices)) return source.prices;
-
-  return [
-    ...(Array.isArray(source.raw_today) ? source.raw_today : []),
-    ...(Array.isArray(source.raw_tomorrow) ? source.raw_tomorrow : []),
-  ];
-}
-
-function normalizePriceItem(item) {
-  if (item?.start && item?.end && item.value !== undefined) {
-    return {
-      start_time: item.start,
-      end_time: item.end,
-      price_per_kwh: Number(item.value),
-    };
-  }
-
-  if (item?.from && item?.till && item.price !== undefined) {
-    return {
-      start_time: item.from,
-      end_time: item.till,
-      price_per_kwh: Number(item.price),
-    };
-  }
-
-  return item;
-}
-
-function normalizePriceData(attributes) {
-  return getRawPriceData(attributes)
-    .map(normalizePriceItem)
-    .filter((item) =>
-      item &&
-      Number.isFinite(new Date(item.start_time).getTime()) &&
-      Number.isFinite(Number(item.price_per_kwh))
-    )
-    .map((item) => ({
-      ...item,
-      price_per_kwh: Number(item.price_per_kwh),
-    }))
-    .sort((a, b) => new Date(a.start_time) - new Date(b.start_time));
-}
-
-function findDynamicPriceEntities(states = {}) {
-  return Object.keys(states ?? {})
-    .filter((entityId) =>
-      entityId.startsWith("sensor.") &&
-      normalizePriceData(states[entityId]?.attributes).length > 0
-    )
-    .sort();
-}
-
-function getAutoDetectedPriceEntity(states = {}) {
-  const candidates = findDynamicPriceEntities(states);
-  return candidates.length === 1 ? candidates[0] : "";
-}
+import en from "../localize/en.js";
+import de from "../localize/de.js";
+import es from "../localize/es.js";
+import fr from "../localize/fr.js";
+import da from "../localize/da.js";
+import nl from "../localize/nl.js";
+import no from "../localize/no.js";
+import sv from "../localize/sv.js";
+import {
+  findDynamicPriceEntities,
+  getAutoDetectedPriceEntity,
+  normalizePriceData,
+} from "../price-data.js";
 
 const languages = { en, de, es, fr, da, nl, no, sv };
 function localize(key, lang) {
@@ -603,7 +36,7 @@ const _localISODateTime = (d) => {
   return `${y}-${m}-${day}T${hh}:${mm}:${ss}`;
 };
 
-class PriceTimelineCard extends i {
+class PriceTimelineCard extends LitElement {
 
   constructor() {
     super();
@@ -699,7 +132,7 @@ class PriceTimelineCard extends i {
   }
 
   static get styles() {
-    return i$3`
+    return css`
             :host {
               --color-bg-light:#fff;
               --color-text-light:#000;
@@ -2063,8 +1496,8 @@ class PriceTimelineCard extends i {
     }
     if (now >= start && now <= end) {
 
-      const cx = xFor(new Date(data[currentIndex].start_time));
-      const cy = yFor(data[currentIndex].price_per_kwh * 100);
+      const cx = xFor(new Date(data[currentIndex].start_time))
+      const cy = yFor(data[currentIndex].price_per_kwh * 100)
 
       const minPrice = Math.min(...parsed.map(pt => pt.cent)) / 100;
       const maxPrice = Math.max(...parsed.map(pt => pt.cent)) / 100;
@@ -2250,7 +1683,7 @@ class PriceTimelineCard extends i {
   //NO DATA
   //---------------------   
   _renderNoData(lang) {
-    return b`
+    return html`
             <div class="ticker-container">
                 <svg class="ticker-svg" viewBox="0 0 480 60">
                     <polyline points="0,30 40,30 60,10 80,50 100,30 140,30 160,20 180,40 200,30 240,30 260,10 280,50 300,30 340,30 360,20 380,40 400,30 440,30 460,15 480,45"/>
@@ -2265,7 +1698,7 @@ class PriceTimelineCard extends i {
   //NO PRICES
   //---------------------   
   _renderNoPrices(lang) {
-    return b`<div>${localize("no_data_prices", lang)}</div>`;
+    return html`<div>${localize("no_data_prices", lang)}</div>`;
   }
 
 
@@ -2273,7 +1706,7 @@ class PriceTimelineCard extends i {
   //NO ATTRIBUTE
   //---------------------   
   _renderNoAttributes(lang) {
-    return b`<div>${localize("no_data_attributes", lang)}</div>`;
+    return html`<div>${localize("no_data_attributes", lang)}</div>`;
   }
 
   // --------------------
@@ -2282,7 +1715,7 @@ class PriceTimelineCard extends i {
   _renderToggler(lang) {
     const activeClass = this._dayOffset === 0 ? "active-today" : "active-tomorrow";
 
-    return b`
+    return html`
       <div class="day-toggle no-tap">
         <div class="toggle-button ${activeClass}" @click=${this._toggleDayView}>
           <div class="toggle-indicator"></div>
@@ -2297,7 +1730,7 @@ class PriceTimelineCard extends i {
   //SLIDER
   //---------------------
   _renderSlider(data, currentIndex) {
-    return b` 
+    return html` 
         <div class="slider-container no-tap">
            <input type="range" min="0" max="${data.length - 1}" .value="${currentIndex}" @input="${this._onSliderChange}" />
         </div>
@@ -2311,7 +1744,7 @@ class PriceTimelineCard extends i {
   _renderCheapTimes(futurePhases) {
     let index = 0;
     if (Object.keys(futurePhases).length > 0) {
-      return b`
+      return html`
             <div class="cheap-phases">
               <table>
                 <thead>
@@ -2334,7 +1767,7 @@ class PriceTimelineCard extends i {
           const hours = Math.floor(mins / 60);
           const rmins = mins % 60;
           const durationStr = `${hours}h ${rmins}m`;
-          return b`
+          return html`
                         <tr>
                           <td>(${++index})</td>
                           <td>${day}</td>
@@ -2382,10 +1815,10 @@ class PriceTimelineCard extends i {
       : localize("no_data", lang);
     const dayToggleEnabled = this.config.navigation_settings?.day_switch;
 
-    return b`
+    return html`
       <div class="dynamic-heading">
         <div class="dynamic-title"><span class="bolt">ϟ</span><span>${title}</span></div>
-        ${dayToggleEnabled ? b`
+        ${dayToggleEnabled ? html`
           <div class="period-control no-tap">
             <button class="${this._dayOffset === 0 ? "active" : ""}" @click=${() => this._setDayView(0)}>
               ${localize("editor_start_today", lang)}
@@ -2408,7 +1841,7 @@ class PriceTimelineCard extends i {
         <div class="cheapest-panel">
           <div class="summary-label"><span class="leaf">🍃</span>${localize("label_cheapest_window", lang).replace("{hours}", windowHours)}</div>
           <div class="cheapest-range">${cheapestRange}</div>
-          ${cheapest ? b`
+          ${cheapest ? html`
             <div class="cheapest-price">${unitSymbol} ${formatPrice(cheapest.average)} ${unitSuffix}</div>
           ` : ""}
         </div>
@@ -2438,7 +1871,7 @@ class PriceTimelineCard extends i {
             ).getTime() > cheapest.start;
           const faded = index < currentIndex ? "faded" : "";
           const timeStr = formatTime(item.start_time);
-          return b`
+          return html`
             <div
               class="slot ${tone} ${isCheapest ? "selected" : ""} ${faded}"
               style="height:${height}%"
@@ -2452,10 +1885,10 @@ class PriceTimelineCard extends i {
       <div class="scale">
         ${Array.from({ length: 25 }).map((_, index) => {
           const showHour = index % 6 === 0 || index === 24;
-          return b`
+          return html`
             <div class="tick">
               <div class="dot ${showHour ? "" : "faded"}"></div>
-              ${showHour ? b`<div class="hour">${index === 24 ? "24:00" : `${String(index).padStart(2, "0")}:00`}</div>` : ""}
+              ${showHour ? html`<div class="hour">${index === 24 ? "24:00" : `${String(index).padStart(2, "0")}:00`}</div>` : ""}
             </div>
           `;
         })}
@@ -2486,7 +1919,7 @@ class PriceTimelineCard extends i {
     const circleColor = this._getColorForPrice(currentPrice, minPrice, maxPrice);
     const timeLabel = this._getDataTimeLabel(data, currentIndex);
 
-    return b`
+    return html`
             <div class="circle-container">
                 <svg width="150" height="150">
                     <circle cx="75" cy="75" r="${radius}" stroke="var(--card-dot)" stroke-width="10" fill="none" opacity="0.2"></circle>
@@ -2519,7 +1952,7 @@ class PriceTimelineCard extends i {
       ? this._getCheapIntervalsForBar(data, dataIntervalls) 
       : [];
 
-    return b`
+    return html`
       <div class="bar-container">
         <div class="bar-header">
           <div class="bar-title">${localize("label_price", lang)}</div>
@@ -2535,7 +1968,7 @@ class PriceTimelineCard extends i {
             const timeStr = `${String(time.getHours()).padStart(2, '0')}:${String(time.getMinutes()).padStart(2, '0')}`;
             const priceStr = ((d.price_per_kwh * 100).toFixed(1)).replace('.', ',').replace(/,0$/, '');
             
-            return b`
+            return html`
               <div 
                 class="bar ${isCurrent ? 'current' : ''}" 
                 style="height: ${height}%; background-color: ${color};"
@@ -2544,7 +1977,7 @@ class PriceTimelineCard extends i {
               ></div>
             `;
           })}
-          ${cheapFlags.map(interval => b`
+          ${cheapFlags.map(interval => html`
             <div 
               class="cheap-highlight" 
               style="left: ${(interval.start / data.length) * 100}%; width: ${((interval.end - interval.start + 1) / data.length) * 100}%"
@@ -2557,7 +1990,7 @@ class PriceTimelineCard extends i {
             const time = new Date(d.start_time);
             const hour = time.getHours();
             const showLabel = i === 0 || hour % 3 === 0 || i === data.length - 1;
-            return b`
+            return html`
               <div class="bar-label ${i === currentIndex ? 'highlight' : ''}">
                 ${showLabel ? String(hour).padStart(2, '0') : ''}
               </div>
@@ -2570,6 +2003,7 @@ class PriceTimelineCard extends i {
 
   _renderBlocks(data, dataIntervalls, currentIndex, avg, lang) {
     const currency = this._getCurrency(lang);
+    const now = new Date();
     const cheapHighlightColor = this._getCheapHighlightColor();
     
     // Get min/max for color calculation
@@ -2586,7 +2020,7 @@ class PriceTimelineCard extends i {
       }
     });
     
-    return b`
+    return html`
       <div class="blocks-container" @mouseleave=${() => this._hideTooltip()}>
         <div class="blocks-row">
           ${data.map((d, i) => {
@@ -2602,7 +2036,7 @@ class PriceTimelineCard extends i {
               const timeStr = `${String(time.getHours()).padStart(2, '0')}:${String(time.getMinutes()).padStart(2, '0')}`;
               const priceStr = ((d.price_per_kwh * 100).toFixed(1)).replace('.', ',').replace(/,0$/, '');
               
-              return b`
+              return html`
                 <div 
                   class="block ${isCurrent ? 'current' : ''}" 
                   style="background: ${color}; box-shadow: ${cheapOutline};"
@@ -2618,7 +2052,7 @@ class PriceTimelineCard extends i {
             const time = new Date(d.start_time);
             const hour = time.getHours();
             const showLabel = hour % 4 === 0;
-            return b`
+            return html`
               <div class="time-label">${showLabel ? String(hour).padStart(2, '0') : ''}</div>
             `;
           })}
@@ -2788,7 +2222,7 @@ class PriceTimelineCard extends i {
   //---------------------
   _renderChart(data, dataIntervalls, currentIndex, avg, lang) {
     const circleColor = data[currentIndex].price_per_kwh > avg ? "var(--orange)" : "var(--turquoise)";
-    return b`
+    return html`
                 <div>
                     <h3 style="margin: 0px">${localize("label_average_price", lang)}: <span id="avgText">${(avg * 100).toFixed(1)} ${this._getCurrency(lang)}</span></h3>
                     <h5 style="margin: 0px; color:${circleColor}">${localize("label_price", lang)}: <span>${(data[currentIndex].price_per_kwh * 100).toFixed(1)} ${this._getCurrency(lang)} (${this._getDataTimeLabel(data, currentIndex)})</span></h5>
@@ -2802,11 +2236,11 @@ class PriceTimelineCard extends i {
   // RENDER
   // ---------------------
   render() {
-    if (!this._hass) return b``;
+    if (!this._hass) return html``;
     const lang = this._lang;
 
     if (!this.config?.price) {
-      return b`<ha-card><div style="padding: 16px">${localize("missing_price", lang)}</div></ha-card>`;
+      return html`<ha-card><div style="padding: 16px">${localize("missing_price", lang)}</div></ha-card>`;
     }
 
     const entity = this._hass.states[this.config.price];
@@ -2827,7 +2261,7 @@ class PriceTimelineCard extends i {
       entity?.attributes?.raw_tomorrow,
     ].some(Array.isArray);
     if (!entity || !hasPriceData) {
-      return b`<ha-card>${this._renderNoAttributes(lang)}</ha-card>`;
+      return html`<ha-card>${this._renderNoAttributes(lang)}</ha-card>`;
     }
 
     let offset = (this.config.view === "graph") ? 2 : this._dayOffset;
@@ -2843,11 +2277,11 @@ class PriceTimelineCard extends i {
 
     // no data
     if (!data.length) {
-      return b`<ha-card>${this._renderNoData(lang)}</ha-card>`;
+      return html`<ha-card>${this._renderNoData(lang)}</ha-card>`;
     }
     // no price per kwh attribute or wrong format
     if (!this._hasPriceData(data)) {
-      return b`<ha-card>${this._renderNoPrices(lang)}</ha-card>`;
+      return html`<ha-card>${this._renderNoPrices(lang)}</ha-card>`;
     }
 
     const resolvedIndex = this.config.display_settings?.slider
@@ -2858,7 +2292,7 @@ class PriceTimelineCard extends i {
     let dataIntervalls;
     if(this.config.cheap_time_sources){
         dataIntervalls = this._buildGroupedTimeSlots(offset);
-    }else {
+    }else{
         dataIntervalls = this._getCheapPhasesPerDay(data);
     }
 
@@ -2884,7 +2318,7 @@ class PriceTimelineCard extends i {
         cardContent = this._renderTimeline(data, currentIndex, avg, lang);
     }
 
-    return b`
+    return html`
         <ha-card>
                 <div>
                   <div @pointerup=${(ev) => this._onTap(ev)}>${cardContent}</div>
@@ -2933,7 +2367,7 @@ customElements.define("dynamic-price-card", PriceTimelineCard);
 // ---------------------
 // EDITOR
 // ---------------------
-class PriceTimelineEditor extends i {
+class PriceTimelineEditor extends LitElement {
   static get properties() {
     return {
       _config: { type: Object },
@@ -3036,7 +2470,7 @@ class PriceTimelineEditor extends i {
 
 
   render() {
-    if (!this._config) return b``;
+    if (!this._config) return html``;
     const lang = this._hass?.language || "en";
 
     const mode = this._config.view || "timeline";
@@ -3199,7 +2633,7 @@ class PriceTimelineEditor extends i {
       },
     };
 
-    return b`
+    return html`
         <ha-form
           .hass=${this._hass}
           .data=${data}
