@@ -12,8 +12,10 @@
   </defs>
   <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#background)"/>
 
-  <circle cx="399" cy="112" r="52" fill="#203859" stroke="#f4bd51" stroke-width="8"/>
-  <text x="399" y="134" fill="#ffe17a" fill-opacity=".5" font-family="Arial, sans-serif" font-size="66" font-weight="700" text-anchor="middle">€</text>
+  <g transform="translate(399 112) scale(.8) translate(-399 -112)">
+    <circle cx="399" cy="112" r="52" fill="#203859" stroke="#f4bd51" stroke-opacity=".5" stroke-width="8"/>
+    <text x="399" y="134" fill="#ffe17a" fill-opacity=".5" font-family="Arial, sans-serif" font-size="66" font-weight="700" text-anchor="middle">€</text>
+  </g>
 
   <g fill="none" stroke="#6b819d" stroke-linecap="round" stroke-width="5" opacity=".34">
     <path d="M83 250h346"/>
@@ -39,7 +41,7 @@
     <circle cx="392" cy="229" r="11"/>
   </g>
 
-  <g opacity=".7" transform="translate(272 276) scale(1.25) translate(-272 -276)">
+  <g opacity=".7" transform="translate(256 256) scale(1.25) translate(-272 -276)">
     <path d="m306 122-124 154h69l-31 152 142-196h-75l26-110z" fill="none" stroke="#0b172a" stroke-linejoin="round" stroke-width="28"/>
     <path d="m306 122-124 154h69l-31 152 142-196h-75l26-110z" fill="none" stroke="#f5fbff" stroke-linejoin="round" stroke-width="13"/>
     <path d="m306 122-124 154h69l-31 152 142-196h-75l26-110z" fill="url(#bolt)" stroke="#bceeff" stroke-linejoin="round" stroke-width="3"/>
