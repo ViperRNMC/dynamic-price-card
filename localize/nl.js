@@ -1,5 +1,6 @@
 export default {
   no_data: "Geen gegevens voor vandaag – wachten we nog op de prijzen?",
+  no_upcoming_window: "Geen volledig toekomstig prijsvenster beschikbaar.",
   no_data_attributes: "Je entiteit heeft geen data-attributen – zie readme",
   no_data_prices: "Je entiteit heeft geen prijzen in het juiste formaat – zie readme",
   missing_price: "Selecteer een prijssensor in de kaarteditor.",
@@ -36,7 +37,8 @@ export default {
   editor_start_view_label: "Startweergave",
   editor_start_view_desc: "Weergave die standaard wordt getoond",
   editor_view_mode_label: "Weergavemodus",
-  editor_view_timeline: "Tijdlijn",
+  editor_view_overview: "Prijsoverzicht",
+  editor_view_classic_timeline: "Klassieke tijdlijn",
   editor_view_bar: "Balk",
   editor_view_blocks: "Blokken",
   editor_view_circle: "Cirkel",

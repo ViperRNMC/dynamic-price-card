@@ -1,5 +1,6 @@
 export default {
   no_data: "No data available for the day – are we still waiting for the prices?",
+  no_upcoming_window: "No complete upcoming price window is available.",
   no_data_attributes: "Your entity has no data attributes - see the readme",
   no_data_prices: "Your entity has no prices in the correct format - see the readme",
   missing_price: "Select a price sensor in the card editor.",
@@ -36,7 +37,8 @@ export default {
   editor_start_view_label: "Start View",
   editor_start_view_desc: "The view that should be displayed by default",
   editor_view_mode_label: "View Mode",
-  editor_view_timeline: "Timeline",
+  editor_view_overview: "Price Overview",
+  editor_view_classic_timeline: "Classic Timeline",
   editor_view_bar: "Bar",
   editor_view_blocks: "Blocks",
   editor_view_circle: "Circle",

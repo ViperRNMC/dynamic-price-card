@@ -1,5 +1,6 @@
 export default {
   no_data: "Inga data för dagen – vi väntar fortfarande på priserna?",
+  no_upcoming_window: "Det finns inget komplett kommande prisintervall.",
   no_data_attributes: "Din entitet har inga data-attribut – se readme",
   no_data_prices: "Din entitet har inga priser i rätt format – se readme",
   missing_price: "Välj en prissensor i kortredigeraren.",
@@ -34,7 +35,8 @@ export default {
   editor_start_view_label: "Startvy",
   editor_start_view_desc: "Vy som visas som standard",
   editor_view_mode_label: "Visningsläge",
-  editor_view_timeline: "Tidslinje",
+  editor_view_overview: "Prisöversikt",
+  editor_view_classic_timeline: "Klassisk tidslinje",
   editor_view_bar: "Staplar",
   editor_view_blocks: "Block",
   editor_view_circle: "Cirkel",

@@ -1,7 +1,7 @@
 {
   "name": "dynamic-price-card",
   "version": "1.0.0",
-  "description": "Custom card for Home Assistant",
+  "description": "Dynamic electricity price card for Home Assistant",
   "type": "module",
   "scripts": {
     "build": "rollup -c rollup.config.mjs",

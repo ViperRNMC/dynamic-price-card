@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   findDynamicPriceEntities,
+  getCheapestWindow,
   getAutoDetectedPriceEntity,
+  getPriceTiers,
   normalizePriceData,
 } from "../price-data.js";
 
@@ -77,4 +79,57 @@ test("auto-selects only a unique dynamic price sensor", () => {
 
   states["sensor.other_prices"] = frank;
   assert.equal(getAutoDetectedPriceEntity(states), "");
+});
+
+test("classifies prices by daily quartiles", () => {
+  const data = [1, 2, 3, 4].map((price, index) => ({
+    start_time: `2026-12-13T0${index}:00:00+01:00`,
+    price_per_kwh: price,
+  }));
+
+  assert.deepEqual(getPriceTiers(data), ["cheap", "normal", "normal", "expensive"]);
+});
+
+test("finds the cheapest complete window from now, not earlier in the day", () => {
+  const hour = 60 * 60 * 1000;
+  const start = Date.parse("2026-12-13T00:00:00Z");
+  const prices = [0.01, 0.01, 0.3, 0.3, 0.02, 0.02, 0.5];
+  const data = prices.map((price, index) => ({
+    start_time: new Date(start + index * hour).toISOString(),
+    end_time: new Date(start + (index + 1) * hour).toISOString(),
+    price_per_kwh: price,
+  }));
+
+  const result = getCheapestWindow(data, 2, start + 2.5 * hour);
+
+  assert.equal(result.start, start + 4 * hour);
+  assert.equal(result.end, start + 6 * hour);
+  assert.equal(result.average, 0.02);
+});
+
+test("finds duration-weighted windows across quarter-hour intervals", () => {
+  const start = Date.parse("2026-12-13T00:00:00Z");
+  const prices = [0.3, 0.3, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2];
+  const data = prices.map((price, index) => ({
+    start_time: new Date(start + index * 15 * 60_000).toISOString(),
+    end_time: new Date(start + (index + 1) * 15 * 60_000).toISOString(),
+    price_per_kwh: price,
+  }));
+
+  const result = getCheapestWindow(data, 1, start);
+
+  assert.equal(result.start, start + 30 * 60_000);
+  assert.equal(result.end, start + 90 * 60_000);
+  assert.equal(result.average, 0.15);
+});
+
+test("does not recommend an incomplete window across a data gap", () => {
+  const start = Date.parse("2026-12-13T00:00:00Z");
+  const data = [
+    { start_time: new Date(start).toISOString(), end_time: new Date(start + 60 * 60_000).toISOString(), price_per_kwh: 0.1 },
+    { start_time: new Date(start + 60 * 60_000).toISOString(), end_time: new Date(start + 90 * 60_000).toISOString(), price_per_kwh: 0.2 },
+    { start_time: new Date(start + 2 * 60 * 60_000).toISOString(), end_time: new Date(start + 3 * 60 * 60_000).toISOString(), price_per_kwh: 0.05 },
+  ];
+
+  assert.equal(getCheapestWindow(data, 2, start), null);
 });

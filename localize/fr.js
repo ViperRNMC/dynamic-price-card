@@ -1,5 +1,6 @@
 export default {
   no_data: "Aucune donnée disponible pour la journée – attendons les prix ?",
+  no_upcoming_window: "Aucune plage future complète n’est disponible.",
   no_data_attributes: "Votre entité n'a pas d'attributs de données - voir le readme",
   no_data_prices: "Votre entité n'a pas de prix au format correct - voir le readme",
   missing_price: "Sélectionnez un capteur de prix dans l’éditeur de cartes.",
@@ -34,7 +35,8 @@ export default {
   editor_start_view_label: "Vue de démarrage",
   editor_start_view_desc: "Vue à afficher par défaut",
   editor_view_mode_label: "Mode d'affichage",
-  editor_view_timeline: "Chronologie",
+  editor_view_overview: "Aperçu des prix",
+  editor_view_classic_timeline: "Chronologie classique",
   editor_view_bar: "Barres",
   editor_view_blocks: "Blocs",
   editor_view_circle: "Cercle",

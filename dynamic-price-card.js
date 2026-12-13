@@ -26,6 +26,7 @@ const t=globalThis,i$1=t=>t,s$1=t.trustedTypes,e=s$1?s$1.createPolicy("lit-html"
 
 var en = {
   no_data: "No data available for the day – are we still waiting for the prices?",
+  no_upcoming_window: "No complete upcoming price window is available.",
   no_data_attributes: "Your entity has no data attributes - see the readme",
   no_data_prices: "Your entity has no prices in the correct format - see the readme",
   missing_price: "Select a price sensor in the card editor.",
@@ -62,7 +63,8 @@ var en = {
   editor_start_view_label: "Start View",
   editor_start_view_desc: "The view that should be displayed by default",
   editor_view_mode_label: "View Mode",
-  editor_view_timeline: "Timeline",
+  editor_view_overview: "Price Overview",
+  editor_view_classic_timeline: "Classic Timeline",
   editor_view_bar: "Bar",
   editor_view_blocks: "Blocks",
   editor_view_circle: "Circle",
@@ -95,6 +97,7 @@ var en = {
 
 var de = {
   no_data: "Keine Daten für den Tag vorhanden – warten wir noch auf die Preise?",
+  no_upcoming_window: "Kein vollständiges zukünftiges Preisfenster verfügbar.",
   no_data_attributes: "Deine Entität hat kein data-Attributes - siehe readme",
   no_data_prices: "Deine Entität hat keine Preise im richtigen Format - siehe readme",
   missing_price: "Wähle einen Preissensor im Karteneditor aus.",
@@ -129,7 +132,8 @@ var de = {
   editor_start_view_label: "Start-Ansicht",
   editor_start_view_desc: "Ansicht welche standardmäßig angezeigt werden soll",
   editor_view_mode_label: "Ansicht-Modus",
-  editor_view_timeline: "Zeitleiste",
+  editor_view_overview: "Preisübersicht",
+  editor_view_classic_timeline: "Klassische Zeitleiste",
   editor_view_bar: "Balken",
   editor_view_blocks: "Blöcke",
   editor_view_circle: "Kreis",
@@ -155,6 +159,7 @@ var de = {
 
 var es = {
   no_data: "No hay datos disponibles para el día – ¿esperamos los precios?",
+  no_upcoming_window: "No hay una franja futura completa disponible.",
   no_data_attributes: "Tu entidad no tiene atributos de datos - consulta el readme",
   no_data_prices: "Tu entidad no tiene precios en el formato correcto - consulta el readme",
   missing_price: "Selecciona un sensor de precio en el editor de tarjetas.",
@@ -189,7 +194,8 @@ var es = {
   editor_start_view_label: "Vista inicial",
   editor_start_view_desc: "Vista que se mostrará por defecto",
   editor_view_mode_label: "Modo de vista",
-  editor_view_timeline: "Línea de tiempo",
+  editor_view_overview: "Resumen de precios",
+  editor_view_classic_timeline: "Línea de tiempo clásica",
   editor_view_bar: "Barras",
   editor_view_blocks: "Bloques",
   editor_view_circle: "Círculo",
@@ -215,6 +221,7 @@ var es = {
 
 var fr = {
   no_data: "Aucune donnée disponible pour la journée – attendons les prix ?",
+  no_upcoming_window: "Aucune plage future complète n’est disponible.",
   no_data_attributes: "Votre entité n'a pas d'attributs de données - voir le readme",
   no_data_prices: "Votre entité n'a pas de prix au format correct - voir le readme",
   missing_price: "Sélectionnez un capteur de prix dans l’éditeur de cartes.",
@@ -249,7 +256,8 @@ var fr = {
   editor_start_view_label: "Vue de démarrage",
   editor_start_view_desc: "Vue à afficher par défaut",
   editor_view_mode_label: "Mode d'affichage",
-  editor_view_timeline: "Chronologie",
+  editor_view_overview: "Aperçu des prix",
+  editor_view_classic_timeline: "Chronologie classique",
   editor_view_bar: "Barres",
   editor_view_blocks: "Blocs",
   editor_view_circle: "Cercle",
@@ -275,6 +283,7 @@ var fr = {
 
 var da = {
   no_data: "Ingen data for dagen – venter vi stadig på priserne?",
+  no_upcoming_window: "Der er ikke et komplet kommende prisinterval.",
   no_data_attributes: "Din enhed har ingen data-attributter – se readme",
   no_data_prices: "Din enhed har ingen priser i det rigtige format – se readme",
   missing_price: "Vælg en prissensor i korteditoren.",
@@ -309,7 +318,8 @@ var da = {
   editor_start_view_label: "Startvisning",
   editor_start_view_desc: "Visning, der vises som standard",
   editor_view_mode_label: "Visningstilstand",
-  editor_view_timeline: "Tidslinje",
+  editor_view_overview: "Prisoversigt",
+  editor_view_classic_timeline: "Klassisk tidslinje",
   editor_view_bar: "Søjler",
   editor_view_blocks: "Blokke",
   editor_view_circle: "Cirkel",
@@ -335,6 +345,7 @@ var da = {
 
 var nl = {
   no_data: "Geen gegevens voor vandaag – wachten we nog op de prijzen?",
+  no_upcoming_window: "Geen volledig toekomstig prijsvenster beschikbaar.",
   no_data_attributes: "Je entiteit heeft geen data-attributen – zie readme",
   no_data_prices: "Je entiteit heeft geen prijzen in het juiste formaat – zie readme",
   missing_price: "Selecteer een prijssensor in de kaarteditor.",
@@ -371,7 +382,8 @@ var nl = {
   editor_start_view_label: "Startweergave",
   editor_start_view_desc: "Weergave die standaard wordt getoond",
   editor_view_mode_label: "Weergavemodus",
-  editor_view_timeline: "Tijdlijn",
+  editor_view_overview: "Prijsoverzicht",
+  editor_view_classic_timeline: "Klassieke tijdlijn",
   editor_view_bar: "Balk",
   editor_view_blocks: "Blokken",
   editor_view_circle: "Cirkel",
@@ -403,6 +415,7 @@ var nl = {
 
 var no = {
   no_data: "Ingen data for dagen – venter vi fortsatt på prisene?",
+  no_upcoming_window: "Ingen komplett kommende prisperiode er tilgjengelig.",
   no_data_attributes: "Enheten din har ingen data-attributter – se readme",
   no_data_prices: "Enheten din har ingen priser i riktig format – se readme",
   missing_price: "Velg en prissensor i kortredigereren.",
@@ -437,7 +450,8 @@ var no = {
   editor_start_view_label: "Startvisning",
   editor_start_view_desc: "Visningen som vises som standard",
   editor_view_mode_label: "Visningsmodus",
-  editor_view_timeline: "Tidslinje",
+  editor_view_overview: "Prisoversikt",
+  editor_view_classic_timeline: "Klassisk tidslinje",
   editor_view_bar: "Stolper",
   editor_view_blocks: "Blokker",
   editor_view_circle: "Sirkel",
@@ -463,6 +477,7 @@ var no = {
 
 var sv = {
   no_data: "Inga data för dagen – vi väntar fortfarande på priserna?",
+  no_upcoming_window: "Det finns inget komplett kommande prisintervall.",
   no_data_attributes: "Din entitet har inga data-attribut – se readme",
   no_data_prices: "Din entitet har inga priser i rätt format – se readme",
   missing_price: "Välj en prissensor i kortredigeraren.",
@@ -497,7 +512,8 @@ var sv = {
   editor_start_view_label: "Startvy",
   editor_start_view_desc: "Vy som visas som standard",
   editor_view_mode_label: "Visningsläge",
-  editor_view_timeline: "Tidslinje",
+  editor_view_overview: "Prisöversikt",
+  editor_view_classic_timeline: "Klassisk tidslinje",
   editor_view_bar: "Staplar",
   editor_view_blocks: "Block",
   editor_view_circle: "Cirkel",
@@ -579,6 +595,92 @@ function findDynamicPriceEntities(states = {}) {
 function getAutoDetectedPriceEntity(states = {}) {
   const candidates = findDynamicPriceEntities(states);
   return candidates.length === 1 ? candidates[0] : "";
+}
+
+function getPriceTiers(data) {
+  const tiers = Array(data.length).fill("normal");
+  const byDay = new Map();
+
+  data.forEach((item, index) => {
+    const date = new Date(item.start_time);
+    const day = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+    const entries = byDay.get(day) ?? [];
+    entries.push({ index, price: Number(item.price_per_kwh) });
+    byDay.set(day, entries);
+  });
+
+  for (const entries of byDay.values()) {
+    const prices = entries.map((entry) => entry.price).sort((a, b) => a - b);
+    if (prices.length < 2 || prices[0] === prices.at(-1)) continue;
+
+    const lower = prices[Math.floor((prices.length - 1) * 0.25)];
+    const upper = prices[Math.ceil((prices.length - 1) * 0.75)];
+
+    for (const { index, price } of entries) {
+      tiers[index] = price <= lower ? "cheap" : price >= upper ? "expensive" : "normal";
+    }
+  }
+
+  return tiers;
+}
+
+function getCheapestWindow(data, durationHours = 2, notBefore = 0) {
+  const duration = Number(durationHours) * 60 * 60 * 1000;
+  if (!Number.isFinite(duration) || duration <= 0) return null;
+
+  const intervals = data
+    .map((item) => ({
+      start: new Date(item.start_time).getTime(),
+      end: new Date(item.end_time ?? "").getTime(),
+      price: Number(item.price_per_kwh),
+    }))
+    .filter((item) => Number.isFinite(item.start) && Number.isFinite(item.price))
+    .sort((a, b) => a.start - b.start);
+
+  for (let index = 0; index < intervals.length; index++) {
+    const interval = intervals[index];
+    const nextStart = intervals[index + 1]?.start;
+    const fallbackEnd = Number.isFinite(nextStart) && nextStart > interval.start
+      ? nextStart
+      : interval.start + 60 * 60 * 1000;
+    interval.end = Number.isFinite(interval.end) && interval.end > interval.start
+      ? interval.end
+      : fallbackEnd;
+  }
+
+  let cheapest = null;
+  const threshold = Number.isFinite(notBefore) ? notBefore : 0;
+
+  for (let startIndex = 0; startIndex < intervals.length; startIndex++) {
+    const start = Math.max(intervals[startIndex].start, threshold);
+    if (start >= intervals[startIndex].end) continue;
+
+    const targetEnd = start + duration;
+    let coveredUntil = start;
+    let totalPrice = 0;
+
+    for (let index = startIndex; index < intervals.length; index++) {
+      const interval = intervals[index];
+      if (interval.start > coveredUntil + 1000) break;
+
+      const overlapStart = Math.max(interval.start, coveredUntil);
+      const overlapEnd = Math.min(interval.end, targetEnd);
+      if (overlapEnd > overlapStart) {
+        totalPrice += interval.price * (overlapEnd - overlapStart);
+        coveredUntil = overlapEnd;
+      }
+
+      if (coveredUntil >= targetEnd) {
+        const average = totalPrice / duration;
+        if (!cheapest || average < cheapest.average) {
+          cheapest = { start, end: targetEnd, average };
+        }
+        break;
+      }
+    }
+  }
+
+  return cheapest;
 }
 
 const languages = { en, de, es, fr, da, nl, no, sv };
@@ -713,19 +815,34 @@ class PriceTimelineCard extends i {
               --color-dot-dark:#999;
               --color-orange-dark:#ff832d;
               --color-turquoise-dark:#1dbfac;
-              --card-bg:var(--color-bg-light);
-              --card-text:var(--color-text-light);
-              --card-subtle:var(--color-subtle-light);
-              --card-dot:var(--color-dot-light);
-              --orange:var(--color-orange-light);
-              --turquoise:var(--color-turquoise-light);
+              --card-bg:var(--ha-card-background, var(--card-background-color, var(--primary-background-color)));
+              --card-text:var(--primary-text-color);
+              --card-subtle:var(--secondary-text-color);
+              --card-dot:var(--divider-color);
+              --orange:var(--warning-color, var(--color-orange-light));
+              --turquoise:var(--success-color, var(--color-turquoise-light));
+              --price-cheap-color:var(--success-color, #35a875);
+              --price-normal-color:var(--warning-color, #e2b34d);
+              --price-expensive-color:var(--error-color, #df705f);
+              box-sizing:border-box;
             }
 
             ha-card {
+              box-sizing:border-box;
+              width:100%;
+              min-width:0;
+              overflow:hidden;
               background:var(--card-bg);
-              padding:16px;
+              padding:var(--ha-card-padding, 16px);
               color:var(--card-text);
-              text-align:center;
+              text-align:left;
+            }
+
+            .card-content {
+              box-sizing:border-box;
+              width:100%;
+              min-width:0;
+              container:price-card / inline-size;
             }
 
             .header {
@@ -737,27 +854,43 @@ class PriceTimelineCard extends i {
             .dynamic-heading {
               display:flex;
               align-items:center;
+              flex-wrap:wrap;
               justify-content:space-between;
-              gap:16px;
-              margin-bottom:22px;
+              gap:12px;
+              min-width:0;
+              margin-bottom:clamp(12px, 2cqw, 20px);
             }
 
             .dynamic-title {
               display:flex;
               align-items:center;
-              gap:10px;
-              font-size:18px;
+              flex:1 1 200px;
+              min-width:0;
+              gap:8px;
+              font-size:clamp(15px, 3cqw, 18px);
               font-weight:600;
               text-align:left;
             }
 
             .dynamic-title .bolt {
-              color:#2196f3;
-              font-size:24px;
+              flex:0 0 auto;
+              color:var(--primary-color);
+              font-size:1.25em;
+            }
+
+            .dynamic-title .title-text {
+              min-width:0;
+              overflow-wrap:anywhere;
+              display:-webkit-box;
+              -webkit-box-orient:vertical;
+              -webkit-line-clamp:2;
+              overflow:hidden;
             }
 
             .period-control {
               display:flex;
+              flex:0 1 auto;
+              max-width:100%;
               gap:4px;
               padding:4px;
               border-radius:999px;
@@ -765,25 +898,28 @@ class PriceTimelineCard extends i {
             }
 
             .period-control button {
+              min-width:0;
               border:0;
               border-radius:999px;
-              padding:8px 16px;
+              padding:clamp(6px, 1.6cqw, 8px) clamp(8px, 2.4cqw, 16px);
               background:transparent;
               color:var(--card-text);
               font:inherit;
+              white-space:nowrap;
               cursor:pointer;
             }
 
             .period-control button.active {
-              background:#2196f3;
-              color:white;
+              background:var(--primary-color);
+              color:var(--text-primary-color, white);
             }
 
             .dynamic-summary {
               display:grid;
-              grid-template-columns:1fr 1fr;
-              gap:24px;
-              margin-bottom:20px;
+              grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
+              gap:clamp(10px, 3cqw, 24px);
+              min-width:0;
+              margin-bottom:clamp(12px, 2.5cqw, 20px);
               text-align:left;
             }
 
@@ -801,11 +937,17 @@ class PriceTimelineCard extends i {
             }
 
             .hero-price {
-              color:#17803d;
-              font-size:clamp(34px, 7vw, 58px);
+              display:flex;
+              flex-wrap:wrap;
+              align-items:baseline;
+              gap:0 6px;
+              min-width:0;
+              color:var(--success-color, var(--state-icon-active-color, var(--card-text)));
+              font-size:clamp(26px, 7cqw, 48px);
               font-weight:750;
               line-height:1.12;
-              white-space:nowrap;
+              font-variant-numeric:tabular-nums;
+              overflow-wrap:anywhere;
             }
 
             .hero-price small {
@@ -822,7 +964,7 @@ class PriceTimelineCard extends i {
 
             .cheapest-panel {
               border-left:1px solid var(--divider-color, rgba(125, 139, 158, 0.35));
-              padding-left:24px;
+              padding-left:clamp(10px, 3cqw, 24px);
               display:flex;
               flex-direction:column;
               justify-content:center;
@@ -830,22 +972,137 @@ class PriceTimelineCard extends i {
             }
 
             .cheapest-panel .leaf {
-              color:#219653;
+              color:var(--success-color, #219653);
               font-size:22px;
               margin-right:6px;
             }
 
             .cheapest-range {
-              color:#17803d;
-              font-size:clamp(22px, 4vw, 38px);
+              color:var(--success-color, var(--state-icon-active-color, var(--card-text)));
+              font-size:clamp(16px, 5cqw, 32px);
               font-weight:700;
-              white-space:nowrap;
+              font-variant-numeric:tabular-nums;
+              overflow-wrap:anywhere;
               margin:4px 0;
+              line-height:1.15;
             }
 
             .cheapest-price {
-              font-size:20px;
+              font-size:clamp(15px, 3cqw, 20px);
               text-align:center;
+            }
+
+            .classic-timeline {
+              display:grid;
+              gap:10px;
+              width:100%;
+              min-width:0;
+            }
+
+            .classic-header {
+              display:grid;
+              grid-template-columns:minmax(0, 1fr) minmax(0, auto);
+              align-items:center;
+              gap:clamp(8px, 2cqw, 16px);
+              min-width:0;
+            }
+
+            .classic-current,
+            .classic-range {
+              min-width:0;
+            }
+
+            .classic-period,
+            .classic-range-label {
+              color:var(--card-subtle);
+              font-size:clamp(11px, 2.8cqw, 13px);
+            }
+
+            .classic-price {
+              display:flex;
+              flex-wrap:wrap;
+              align-items:baseline;
+              gap:4px;
+              font-size:clamp(22px, 6cqw, 32px);
+              font-weight:700;
+              line-height:1.15;
+              font-variant-numeric:tabular-nums;
+            }
+
+            .classic-price small {
+              font-size:0.55em;
+              font-weight:500;
+            }
+
+            .classic-range {
+              text-align:right;
+              color:var(--card-subtle);
+              font-size:clamp(11px, 2.8cqw, 13px);
+              font-variant-numeric:tabular-nums;
+            }
+
+            .classic-rail {
+              display:flex;
+              align-items:center;
+              gap:2px;
+              width:100%;
+              height:8px;
+              min-width:0;
+              overflow:hidden;
+            }
+
+            .classic-segment {
+              position:relative;
+              flex:1 1 0;
+              min-width:0;
+              height:100%;
+              border-radius:999px;
+              opacity:0.82;
+            }
+
+            .classic-segment.cheap {
+              background:var(--price-cheap-color);
+            }
+
+            .classic-segment.normal {
+              background:var(--price-normal-color);
+            }
+
+            .classic-segment.expensive {
+              background:var(--price-expensive-color);
+            }
+
+            .classic-segment.selected {
+              outline:2px solid var(--cheap-highlight-color, var(--price-cheap-color));
+              outline-offset:-1px;
+              opacity:1;
+            }
+
+            .classic-segment.current::after {
+              position:absolute;
+              top:-5px;
+              left:50%;
+              width:10px;
+              height:10px;
+              border:2px solid var(--card-bg);
+              border-radius:50%;
+              background:var(--primary-color);
+              content:"";
+              transform:translateX(-50%);
+            }
+
+            .classic-scale {
+              display:flex;
+              justify-content:space-between;
+              gap:4px;
+              color:var(--card-subtle);
+              font-size:clamp(9px, 2.4cqw, 11px);
+              font-variant-numeric:tabular-nums;
+            }
+
+            .classic-cheapest {
+              color:var(--card-subtle);
+              font-size:clamp(11px, 2.8cqw, 13px);
             }
 
             .timeline-labels {
@@ -902,10 +1159,11 @@ class PriceTimelineCard extends i {
             .timeline {
               display:flex;
               align-items:flex-end;
-              gap:4px;
+              gap:clamp(1px, 0.5cqw, 4px);
               margin:8px 0 12px;
-              height:92px;
-              overflow:visible;
+              height:clamp(52px, 12cqw, 92px);
+              min-width:0;
+              overflow:hidden;
               position:relative;
               z-index: 0;
             }
@@ -920,21 +1178,21 @@ class PriceTimelineCard extends i {
 
             .slot.cheap,
             .legend-dot.cheap {
-              background:#35a875;
+              background:var(--price-cheap-color);
             }
 
             .slot.normal,
             .legend-dot.normal {
-              background:#e2b34d;
+              background:var(--price-normal-color);
             }
 
             .slot.expensive,
             .legend-dot.expensive {
-              background:#df705f;
+              background:var(--price-expensive-color);
             }
 
             .slot.selected {
-              outline:2px solid var(--success-color, #269b62);
+              outline:2px solid var(--cheap-highlight-color, var(--price-cheap-color));
               outline-offset:2px;
               opacity:1;
             }
@@ -991,36 +1249,63 @@ class PriceTimelineCard extends i {
             }
 
             .scale {
-              display:grid;
-              grid-template-columns:repeat(25,1fr);
-              gap:0;
-              font-size:12px;
+              display:flex;
+              justify-content:space-between;
+              gap:4px;
+              width:100%;
+              min-width:0;
+              font-size:clamp(10px, 2.5cqw, 12px);
               color:var(--card-subtle);
-              margin-top:6px;
-              width:calc(100% + (100% / 24));
-              margin-left:calc(-0.5 * (100% / 24));
-              margin-right:calc(-0.5 * (100% / 24));
+              margin:6px 0 0;
             }
 
-            @media (max-width: 480px) {
+            @container price-card (max-width: 480px) {
               .dynamic-summary {
-                grid-template-columns:1fr;
-                gap:12px;
+                grid-template-columns:minmax(0, 1fr);
+                gap:10px;
               }
 
               .cheapest-panel {
                 border-left:0;
                 border-top:1px solid var(--divider-color, rgba(125, 139, 158, 0.35));
-                padding:12px 0 0;
+                padding:10px 0 0;
               }
 
               .dynamic-title {
-                font-size:15px;
+                flex-basis:100%;
+                font-size:clamp(14px, 4cqw, 16px);
               }
 
               .period-control button {
-                padding:7px 10px;
-                font-size:13px;
+                flex:1 1 auto;
+                padding:6px 10px;
+                font-size:clamp(12px, 3cqw, 14px);
+              }
+
+              .period-control {
+                flex:1 1 100%;
+              }
+
+              .cheapest-range {
+                text-align:left;
+              }
+            }
+
+            @container price-card (max-width: 340px) {
+              .dynamic-legend {
+                display:none;
+              }
+
+              .classic-range {
+                display:none;
+              }
+
+              .cheapest-price {
+                text-align:left;
+              }
+
+              .timeline-labels {
+                font-size:11px;
               }
             }
 
@@ -1054,12 +1339,15 @@ class PriceTimelineCard extends i {
         
              .circle-container {
               position:relative;
-              width:150px;
-              height:150px;
+               width:min(100%, 150px);
+               aspect-ratio:1;
               margin:0 auto;
             }
 
             .circle-container svg {
+               display:block;
+               width:100%;
+               height:100%;
               transform:rotate(-90deg);
             }
 
@@ -1121,7 +1409,7 @@ class PriceTimelineCard extends i {
 
             /* --- No Data Ticker  --- */
             .ticker-container {
-              width: 240px;
+              width: min(100%, 240px);
               height: 60px;
               overflow: hidden;
               text-align: center;
@@ -1210,10 +1498,13 @@ class PriceTimelineCard extends i {
              .cheap-phases {
               font-size: 0.75em; 
               opacity: 0.85;    
+              max-width:100%;
+              overflow-x:auto;
             }
             
             .cheap-phases table {
               width: 100%;
+              min-width:420px;
               border-collapse: collapse;
             }
             
@@ -1240,6 +1531,8 @@ class PriceTimelineCard extends i {
             
             /* --- Bar View --- */
             .bar-container {
+              width:100%;
+              min-width:0;
               padding: 8px 0;
             }
             
@@ -1263,10 +1556,13 @@ class PriceTimelineCard extends i {
             .bars-wrapper {
               position: relative;
               display: flex;
-              gap: 2px;
-              height: 80px;
+              gap: 1px;
+              width:100%;
+              min-width:0;
+              height: clamp(56px, 16cqw, 80px);
               align-items: flex-end;
               margin: 16px 0;
+              overflow:hidden;
             }
             
             .bar {
@@ -1274,7 +1570,7 @@ class PriceTimelineCard extends i {
               position: relative;
               border-radius: 3px 3px 0 0;
               transition: opacity 0.2s;
-              min-width: 8px;
+              min-width: 0;
             }
             
             .bar.current {
@@ -1296,8 +1592,10 @@ class PriceTimelineCard extends i {
             
             .bar-labels {
               display: flex;
-              gap: 2px;
-              font-size: 10px;
+              gap: 1px;
+              min-width:0;
+              overflow:hidden;
+              font-size: clamp(8px, 2cqw, 10px);
               color: var(--card-subtle);
               margin-top: 4px;
             }
@@ -1305,7 +1603,7 @@ class PriceTimelineCard extends i {
             .bar-label {
               flex: 1;
               text-align: center;
-              min-width: 8px;
+              min-width: 0;
             }
             
             .bar-label.highlight {
@@ -1336,18 +1634,23 @@ class PriceTimelineCard extends i {
               display: flex;
               flex-direction: column;
               gap: 2px;
-              padding: 10px;
-              background: var(--card-background-color, #fff);
+              width:100%;
+              min-width:0;
+              overflow:hidden;
+              padding: 8px 0;
+              background: transparent;
             }
             
             .blocks-row {
               display: flex;
-              gap: 2px;
+              gap: 1px;
+              min-width:0;
             }
             
             .block {
               flex: 1;
               height: 20px;
+              min-width:0;
               border-radius: 4px;
               position: relative;
               cursor: pointer;
@@ -1375,8 +1678,10 @@ class PriceTimelineCard extends i {
             
             .blocks-time-labels {
               display: flex;
-              gap: 2px;
-              font-size: 10px;
+              gap: 1px;
+              min-width:0;
+              overflow:hidden;
+              font-size: clamp(8px, 2cqw, 10px);
               color: var(--card-subtle);
               margin-top: 4px;
             }
@@ -1396,7 +1701,9 @@ class PriceTimelineCard extends i {
               font-size: 12px;
               pointer-events: none;
               z-index: 10000;
-              white-space: nowrap;
+              max-width: min(320px, calc(100vw - 24px));
+              white-space: normal;
+              overflow-wrap: anywhere;
               box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
               display: none;
             }
@@ -1427,7 +1734,7 @@ class PriceTimelineCard extends i {
     this.config = {
       ...config,
       price,
-      view: config.view ?? "timeline",
+      view: config.view === "timeline" ? "overview" : config.view ?? "overview",
       window_hours: config.window_hours ?? 2,
       navigation_settings: {
         day_switch: config.navigation_settings?.day_switch ?? config.day_switch ?? true,
@@ -1440,7 +1747,7 @@ class PriceTimelineCard extends i {
         ...config.display_settings,
       },
     };
-    this.theme = this.config.appearance_settings?.theme || "light";
+    this.theme = this.config.appearance_settings?.theme || "theme";
     this.colorScheme = this.config.appearance_settings?.color_scheme || "default";
     this.selectedIndex = undefined;
     
@@ -1580,49 +1887,8 @@ class PriceTimelineCard extends i {
     return rounded / 100;
   }
 
-  _getCheapestWindow(data, durationHours = 2) {
-    const intervals = data
-      .map((item) => ({
-        start: new Date(item.start_time).getTime(),
-        end: new Date(item.end_time || "").getTime(),
-        price: Number(item.price_per_kwh),
-      }))
-      .filter((item) => Number.isFinite(item.start) && Number.isFinite(item.price))
-      .sort((a, b) => a.start - b.start);
-
-    const targetDuration = durationHours * 60 * 60 * 1000;
-    let cheapest = null;
-
-    for (let startIndex = 0; startIndex < intervals.length; startIndex++) {
-      const start = intervals[startIndex].start;
-      const targetEnd = start + targetDuration;
-      let coveredUntil = start;
-      let totalPrice = 0;
-
-      for (let index = startIndex; index < intervals.length; index++) {
-        const interval = intervals[index];
-        const nextStart = intervals[index + 1]?.start;
-        const fallbackEnd = Number.isFinite(nextStart) ? nextStart : interval.start + 60 * 60 * 1000;
-        const end = Number.isFinite(interval.end) && interval.end > interval.start ? interval.end : fallbackEnd;
-
-        if (interval.start > coveredUntil + 1000) break;
-        const overlapEnd = Math.min(end, targetEnd);
-        if (overlapEnd > coveredUntil) {
-          totalPrice += interval.price * (overlapEnd - coveredUntil);
-          coveredUntil = overlapEnd;
-        }
-
-        if (coveredUntil >= targetEnd) {
-          const average = totalPrice / targetDuration;
-          if (!cheapest || average < cheapest.average) {
-            cheapest = { start, end: targetEnd, average };
-          }
-          break;
-        }
-      }
-    }
-
-    return cheapest;
+  _getCheapestWindow(data, durationHours = 2, notBefore = 0) {
+    return getCheapestWindow(data, durationHours, notBefore);
   }
 
   _roundCent(price_per_kwh) {
@@ -2360,11 +2626,10 @@ class PriceTimelineCard extends i {
   _renderTimeline(data, currentIndex, avg, lang) {
     const current = data[currentIndex];
     const { min, max } = this._getPriceRange(data);
-    const sortedPrices = data.map((item) => item.price_per_kwh).sort((a, b) => a - b);
-    const lowerThreshold = sortedPrices[Math.floor((sortedPrices.length - 1) / 3)];
-    const upperThreshold = sortedPrices[Math.floor((sortedPrices.length - 1) * 2 / 3)];
+    const tiers = getPriceTiers(data);
     const windowHours = Math.max(1, Math.min(24, Number(this.config.window_hours) || 2));
-    const cheapest = this._getCheapestWindow(data, windowHours);
+    const notBefore = this._dayOffset === 0 ? Date.now() : 0;
+    const cheapest = this._getCheapestWindow(data, windowHours, notBefore);
     const locale = this._hass?.locale?.language || lang;
     const unit = this._hass?.states?.[this.config.price]?.attributes?.unit_of_measurement || "EUR/kWh";
     const isEuroPerKwh = unit === "EUR/kWh" || unit === "€/kWh";
@@ -2379,12 +2644,12 @@ class PriceTimelineCard extends i {
       "Dynamic electricity price";
     const cheapestRange = cheapest
       ? `${formatTime(cheapest.start)} – ${formatTime(cheapest.end)}`
-      : localize("no_data", lang);
+      : localize("no_upcoming_window", lang);
     const dayToggleEnabled = this.config.navigation_settings?.day_switch;
 
     return b`
       <div class="dynamic-heading">
-        <div class="dynamic-title"><span class="bolt">ϟ</span><span>${title}</span></div>
+        <div class="dynamic-title"><span class="bolt">ϟ</span><span class="title-text">${title}</span></div>
         ${dayToggleEnabled ? b`
           <div class="period-control no-tap">
             <button class="${this._dayOffset === 0 ? "active" : ""}" @click=${() => this._setDayView(0)}>
@@ -2422,13 +2687,7 @@ class PriceTimelineCard extends i {
         ${data.map((item, index) => {
           const ratio = max === min ? 0.55 : (item.price_per_kwh - min) / (max - min);
           const height = 22 + ratio * 78;
-          const tone = max === min
-            ? "normal"
-            : item.price_per_kwh <= lowerThreshold
-              ? "cheap"
-              : item.price_per_kwh >= upperThreshold
-                ? "expensive"
-                : "normal";
+          const tone = tiers[index];
           const isCheapest = cheapest &&
             new Date(item.start_time).getTime() < cheapest.end &&
             new Date(
@@ -2441,7 +2700,7 @@ class PriceTimelineCard extends i {
           return b`
             <div
               class="slot ${tone} ${isCheapest ? "selected" : ""} ${faded}"
-              style="height:${height}%"
+              style="height:${height}%; --cheap-highlight-color:${this._getCheapHighlightColor()}"
               title="${timeStr} - ${formatPrice(item.price_per_kwh)} ${unitSuffix}"
               @mouseenter=${(event) => this._showTooltip(event, timeStr, formatPrice(item.price_per_kwh), unitSuffix)}
               @mousemove=${(event) => this._moveTooltip(event)}
@@ -2450,20 +2709,108 @@ class PriceTimelineCard extends i {
         })}
       </div>
       <div class="scale">
-        ${Array.from({ length: 25 }).map((_, index) => {
-          const showHour = index % 6 === 0 || index === 24;
-          return b`
-            <div class="tick">
-              <div class="dot ${showHour ? "" : "faded"}"></div>
-              ${showHour ? b`<div class="hour">${index === 24 ? "24:00" : `${String(index).padStart(2, "0")}:00`}</div>` : ""}
-            </div>
-          `;
-        })}
+        ${[0, 6, 12, 18, 24].map((hour) =>
+          b`<span>${String(hour).padStart(2, "0")}:00</span>`
+        )}
       </div>
       <div class="dynamic-legend">
         <span><i class="legend-dot cheap"></i>${localize("label_cheap", lang)}</span>
         <span><i class="legend-dot normal"></i>${localize("label_normal", lang)}</span>
         <span><i class="legend-dot expensive"></i>${localize("label_expensive", lang)}</span>
+      </div>
+    `;
+  }
+
+  _renderClassicTimeline(data, currentIndex, lang) {
+    const current = data[currentIndex];
+    const { min, max } = this._getPriceRange(data);
+    const tiers = getPriceTiers(data);
+    const windowHours = Math.max(1, Math.min(24, Number(this.config.window_hours) || 2));
+    const cheapest = this._getCheapestWindow(
+      data,
+      windowHours,
+      this._dayOffset === 0 ? Date.now() : 0
+    );
+    const locale = this._hass?.locale?.language || lang;
+    const sourceUnit = this._hass?.states?.[this.config.price]?.attributes?.unit_of_measurement || "EUR/kWh";
+    const isEuroPerKwh = sourceUnit === "EUR/kWh" || sourceUnit === "€/kWh";
+    const unitSymbol = isEuroPerKwh ? "€" : "";
+    const unit = isEuroPerKwh ? "/kWh" : sourceUnit;
+    const formatPrice = (value) =>
+      new Intl.NumberFormat(locale, {
+        minimumFractionDigits: isEuroPerKwh ? 3 : 2,
+        maximumFractionDigits: isEuroPerKwh ? 3 : 2,
+      }).format(value);
+    const formatTime = (timestamp) =>
+      new Date(timestamp).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: false });
+    const cheapestRange = cheapest
+      ? `${formatTime(cheapest.start)} – ${formatTime(cheapest.end)}`
+      : localize("no_upcoming_window", lang);
+    const dayLabel = this._dayOffset === 1
+      ? localize("label_tomorrow_price", lang)
+      : localize("label_today_price", lang);
+    const dayToggleEnabled = this.config.navigation_settings?.day_switch;
+
+    return b`
+      <div class="dynamic-heading">
+        <div class="dynamic-title">
+          <span class="bolt">ϟ</span>
+          <span class="title-text">${dayLabel}</span>
+        </div>
+        ${dayToggleEnabled ? b`
+          <div class="period-control no-tap">
+            <button class="${this._dayOffset === 0 ? "active" : ""}" @click=${() => this._setDayView(0)}>
+              ${localize("editor_start_today", lang)}
+            </button>
+            <button class="${this._dayOffset === 1 ? "active" : ""}" @click=${() => this._setDayView(1)}>
+              ${localize("editor_start_tomorrow", lang)}
+            </button>
+          </div>
+        ` : ""}
+      </div>
+      <div class="classic-timeline">
+        <div class="classic-header">
+          <div class="classic-current">
+            <div class="classic-period">${this._getDataTimeLabel(data, currentIndex)}</div>
+            <div class="classic-price">${unitSymbol} ${formatPrice(current.price_per_kwh)}<small>${unit}</small></div>
+          </div>
+          <div class="classic-range">
+            <div class="classic-range-label">${dayLabel}</div>
+            <div>${unitSymbol} ${formatPrice(min)} – ${unitSymbol} ${formatPrice(max)} ${unit}</div>
+          </div>
+        </div>
+        <div class="classic-rail" @mouseleave=${this._hideTooltip}>
+          ${data.map((item, index) => {
+            const start = new Date(item.start_time).getTime();
+            const end = new Date(
+              item.end_time ||
+              data[index + 1]?.start_time ||
+              start + 60 * 60 * 1000
+            ).getTime();
+            const isCheapest = cheapest && start < cheapest.end && end > cheapest.start;
+            const time = formatTime(item.start_time);
+            return b`
+              <div
+                class="classic-segment ${tiers[index]} ${isCheapest ? "selected" : ""} ${index === currentIndex ? "current" : ""}"
+                style="--cheap-highlight-color:${this._getCheapHighlightColor()}"
+                title="${time} - ${formatPrice(item.price_per_kwh)} ${unitSymbol}${unit}"
+                @mouseenter=${(event) => this._showTooltip(event, time, formatPrice(item.price_per_kwh), `${unitSymbol}${unit}`)}
+                @mousemove=${(event) => this._moveTooltip(event)}
+              ></div>
+            `;
+          })}
+        </div>
+        <div class="classic-scale">
+          ${[0, 6, 12, 18, 24].map((hour) =>
+            b`<span>${String(hour).padStart(2, "0")}:00</span>`
+          )}
+        </div>
+        ${cheapest ? b`
+          <div class="classic-cheapest">
+            🍃 ${localize("label_cheapest_window", lang).replace("{hours}", windowHours)}:
+            ${cheapestRange} · ${unitSymbol} ${formatPrice(cheapest.average)} ${unit}
+          </div>
+        ` : b`<div class="classic-cheapest">🍃 ${cheapestRange}</div>`}
       </div>
     `;
   }
@@ -2850,7 +3197,9 @@ class PriceTimelineCard extends i {
       return b`<ha-card>${this._renderNoPrices(lang)}</ha-card>`;
     }
 
-    const resolvedIndex = this.config.display_settings?.slider
+    const supportsSlider = ["bar", "blocks", "circle", "graph"].includes(this.config.view);
+    const sliderEnabled = supportsSlider && this.config.display_settings?.slider;
+    const resolvedIndex = sliderEnabled
       ? (typeof this.selectedIndex === "number" ? this.selectedIndex : this._getCurrentDataIndex(data, new Date()))
       : this._getCurrentDataIndex(data, new Date());
     const currentIndex = Math.max(0, Math.min(data.length - 1, resolvedIndex));
@@ -2865,8 +3214,12 @@ class PriceTimelineCard extends i {
     
     let cardContent;
     switch (this.config.view) {
+      case "overview":
       case "timeline":
         cardContent = this._renderTimeline(data, currentIndex, avg, lang);
+        break;
+      case "classic_timeline":
+        cardContent = this._renderClassicTimeline(data, currentIndex, lang);
         break;
       case "circle":
         cardContent = this._renderCircle(data, currentIndex, avg, lang);
@@ -2884,13 +3237,16 @@ class PriceTimelineCard extends i {
         cardContent = this._renderTimeline(data, currentIndex, avg, lang);
     }
 
+    const showCheapPhases = this.config.price_optimization?.cheap_times === true &&
+      ["bar", "blocks", "graph"].includes(this.config.view);
+
     return b`
         <ha-card>
-                <div>
+                <div class="card-content">
                   <div @pointerup=${(ev) => this._onTap(ev)}>${cardContent}</div>
-                  ${this.config.price_optimization?.cheap_times === true ? this._renderCheapTimes(dataIntervalls) : ""}
-                  ${this.config.navigation_settings?.day_switch && !["graph", "timeline"].includes(this.config.view) ? this._renderToggler(lang) : ""}
-                  ${this.config.display_settings?.slider ? this._renderSlider(data, currentIndex) : ""}
+                  ${showCheapPhases ? this._renderCheapTimes(dataIntervalls) : ""}
+                  ${this.config.navigation_settings?.day_switch && !["graph", "overview", "timeline", "classic_timeline"].includes(this.config.view) ? this._renderToggler(lang) : ""}
+                  ${sliderEnabled ? this._renderSlider(data, currentIndex) : ""}
                 </div>
            </ha-card>
          `;
@@ -2942,10 +3298,11 @@ class PriceTimelineEditor extends i {
   }
 
   setConfig(config) {
+    const configuredView = config.view === "timeline" ? "overview" : config.view ?? "overview";
     this._config = {
       price: "",
       window_hours: 2,
-      view: "timeline",
+      view: configuredView,
       currency: "",
       display_settings: {
         slider: false,
@@ -2961,10 +3318,11 @@ class PriceTimelineEditor extends i {
         cheapest_hour_color: "",
       },
       appearance_settings: {
-        theme: "light",
+        theme: "theme",
         color_scheme: "default",
       },
       ...config,
+      view: configuredView,
       price: config.price || config.entity || "",
     };
   }
@@ -3039,7 +3397,13 @@ class PriceTimelineEditor extends i {
     if (!this._config) return b``;
     const lang = this._hass?.language || "en";
 
-    const mode = this._config.view || "timeline";
+    const mode = this._config.view === "timeline" ? "overview" : this._config.view || "overview";
+    const hasCheapestWindow = ["overview", "classic_timeline"].includes(mode);
+    const hasCurrencySetting = !hasCheapestWindow;
+    const supportsSlider = ["bar", "blocks", "circle", "graph"].includes(mode);
+    const supportsCheapPhases = ["bar", "blocks", "graph"].includes(mode);
+    const supportsCheapHighlight = ["overview", "classic_timeline", "bar", "blocks", "graph"].includes(mode);
+    const supportsColorScheme = ["bar", "blocks", "circle", "graph"].includes(mode);
     const dynamicPriceEntities = this._dynamicPriceEntities ?? [];
     const configuredPrice = this._config.price || this._config.entity || "";
     const includeEntities = [...new Set([
@@ -3058,9 +3422,15 @@ class PriceTimelineEditor extends i {
         title: localize("editor_price_settings", lang),
         icon: "mdi:currency-eur",
         schema: [
-          { name: "window_hours", selector: { number: { min: 1, max: 24, step: 1, mode: "box" } } },
-          { name: "average", selector: { number: { min: 0, max: 2, step: 0.001, mode: "box" } } },
-          { name: "currency", selector: { text: {} } },
+          ...(hasCheapestWindow ? [
+            { name: "window_hours", selector: { number: { min: 1, max: 24, step: 1, mode: "box" } } },
+          ] : []),
+          ...(mode === "graph" ? [
+            { name: "average", selector: { number: { min: 0, max: 2, step: 0.001, mode: "box" } } },
+          ] : []),
+          ...(hasCurrencySetting ? [
+            { name: "currency", selector: { text: {} } },
+          ] : []),
         ],
       },
 
@@ -3077,7 +3447,8 @@ class PriceTimelineEditor extends i {
               select: {
                 mode: "dropdown",
                 options: [
-                  { value: "timeline", label: localize("editor_view_timeline", lang) },
+                  { value: "overview", label: localize("editor_view_overview", lang) },
+                  { value: "classic_timeline", label: localize("editor_view_classic_timeline", lang) },
                   { value: "bar", label: localize("editor_view_bar", lang) },
                   { value: "blocks", label: localize("editor_view_blocks", lang) },
                   { value: "circle", label: localize("editor_view_circle", lang) },
@@ -3086,7 +3457,9 @@ class PriceTimelineEditor extends i {
               },
             },
           },
-          { name: "slider", selector: { boolean: {} } },
+          ...(supportsSlider ? [
+            { name: "slider", selector: { boolean: {} } },
+          ] : []),
           ...(mode === "graph" ? [
             { name: "graph_start_from", selector: { boolean: {} } },
             { name: "graph_hours", selector: { number: { min: 1, max: 72, step: 1, mode: "box" } } },
@@ -3117,19 +3490,21 @@ class PriceTimelineEditor extends i {
       }] : []),
       
       // Price Optimization
-      {
+      ...(supportsCheapPhases || supportsCheapHighlight ? [{
         name: "price_optimization",
         type: "expandable",
         title: localize("editor_price_optimization", lang),
         icon: "mdi:cash-clock",
         schema: [
-          { name: "cheap_times", selector: { boolean: {} } },
-          {
+          ...(supportsCheapPhases ? [
+            { name: "cheap_times", selector: { boolean: {} } },
+          ] : []),
+          ...(supportsCheapHighlight ? [{
             name: "cheapest_hour_color",
             selector: { ui_color: {} },
-          },
+          }] : []),
         ],
-      },
+      }] : []),
       
       // Theme & Appearance
       {
@@ -3150,7 +3525,7 @@ class PriceTimelineEditor extends i {
               },
             },
           },
-          {
+          ...(supportsColorScheme ? [{
             name: "color_scheme",
             selector: {
               select: {
@@ -3160,7 +3535,7 @@ class PriceTimelineEditor extends i {
                 })),
               },
             },
-          },
+          }] : []),
           ...(mode === "graph" ? [
             { name: "gradient_fill", selector: { boolean: {} } },
           ] : []),
@@ -3172,13 +3547,13 @@ class PriceTimelineEditor extends i {
     const data = {
       price: this._config.price || this._config.entity || "",
       price_settings: {
-        window_hours: this._config.window_hours ?? 2,
-        average: this._config.average,
-        currency: this._config.currency || "",
+        ...(hasCheapestWindow ? { window_hours: this._config.window_hours ?? 2 } : {}),
+        ...(mode === "graph" ? { average: this._config.average } : {}),
+        ...(hasCurrencySetting ? { currency: this._config.currency || "" } : {}),
       },
       display_settings: {
         view_mode: mode,
-        slider: this._config.display_settings?.slider ?? false,
+        ...(supportsSlider ? { slider: this._config.display_settings?.slider ?? false } : {}),
         ...(mode === "graph" ? {
           graph_start_from: this._config.display_settings?.graph_start_from ?? false,
           graph_hours: this._config.display_settings?.graph_hours ?? 48,
@@ -3189,12 +3564,12 @@ class PriceTimelineEditor extends i {
         start_view: this._config.navigation_settings?.start_view ?? "today",
       },
       price_optimization: {
-        cheap_times: this._config.price_optimization?.cheap_times ?? false,
-        cheapest_hour_color: this._config.price_optimization?.cheapest_hour_color ?? "",
+        ...(supportsCheapPhases ? { cheap_times: this._config.price_optimization?.cheap_times ?? false } : {}),
+        ...(supportsCheapHighlight ? { cheapest_hour_color: this._config.price_optimization?.cheapest_hour_color ?? "" } : {}),
       },
       appearance_settings: {
-        theme: this._config.appearance_settings?.theme ?? "light",
-        color_scheme: this._config.appearance_settings?.color_scheme ?? "default",
+        theme: this._config.appearance_settings?.theme ?? "theme",
+        ...(supportsColorScheme ? { color_scheme: this._config.appearance_settings?.color_scheme ?? "default" } : {}),
         ...(mode === "graph" ? { gradient_fill: this._config.appearance_settings?.gradient_fill ?? false } : {}),
       },
     };
@@ -3239,7 +3614,7 @@ customElements.define("dynamic-price-card-editor", PriceTimelineEditor);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "dynamic-price-card",
-  name: "Dynamic Price Card",
+  name: "Dynamic Energy Price Card",
   preview: false,
-  description: "Automatically detects dynamic price sensors and displays timeline, bar, blocks, circle, and graph views",
+  description: "Automatic dynamic electricity prices with a compact timeline and responsive views",
 });

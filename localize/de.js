@@ -1,5 +1,6 @@
 export default {
   no_data: "Keine Daten für den Tag vorhanden – warten wir noch auf die Preise?",
+  no_upcoming_window: "Kein vollständiges zukünftiges Preisfenster verfügbar.",
   no_data_attributes: "Deine Entität hat kein data-Attributes - siehe readme",
   no_data_prices: "Deine Entität hat keine Preise im richtigen Format - siehe readme",
   missing_price: "Wähle einen Preissensor im Karteneditor aus.",
@@ -34,7 +35,8 @@ export default {
   editor_start_view_label: "Start-Ansicht",
   editor_start_view_desc: "Ansicht welche standardmäßig angezeigt werden soll",
   editor_view_mode_label: "Ansicht-Modus",
-  editor_view_timeline: "Zeitleiste",
+  editor_view_overview: "Preisübersicht",
+  editor_view_classic_timeline: "Klassische Zeitleiste",
   editor_view_bar: "Balken",
   editor_view_blocks: "Blöcke",
   editor_view_circle: "Kreis",

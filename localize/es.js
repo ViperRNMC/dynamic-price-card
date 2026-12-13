@@ -1,5 +1,6 @@
 export default {
   no_data: "No hay datos disponibles para el día – ¿esperamos los precios?",
+  no_upcoming_window: "No hay una franja futura completa disponible.",
   no_data_attributes: "Tu entidad no tiene atributos de datos - consulta el readme",
   no_data_prices: "Tu entidad no tiene precios en el formato correcto - consulta el readme",
   missing_price: "Selecciona un sensor de precio en el editor de tarjetas.",
@@ -34,7 +35,8 @@ export default {
   editor_start_view_label: "Vista inicial",
   editor_start_view_desc: "Vista que se mostrará por defecto",
   editor_view_mode_label: "Modo de vista",
-  editor_view_timeline: "Línea de tiempo",
+  editor_view_overview: "Resumen de precios",
+  editor_view_classic_timeline: "Línea de tiempo clásica",
   editor_view_bar: "Barras",
   editor_view_blocks: "Bloques",
   editor_view_circle: "Círculo",

@@ -1,5 +1,6 @@
 export default {
   no_data: "Ingen data for dagen – venter vi fortsatt på prisene?",
+  no_upcoming_window: "Ingen komplett kommende prisperiode er tilgjengelig.",
   no_data_attributes: "Enheten din har ingen data-attributter – se readme",
   no_data_prices: "Enheten din har ingen priser i riktig format – se readme",
   missing_price: "Velg en prissensor i kortredigereren.",
@@ -34,7 +35,8 @@ export default {
   editor_start_view_label: "Startvisning",
   editor_start_view_desc: "Visningen som vises som standard",
   editor_view_mode_label: "Visningsmodus",
-  editor_view_timeline: "Tidslinje",
+  editor_view_overview: "Prisoversikt",
+  editor_view_classic_timeline: "Klassisk tidslinje",
   editor_view_bar: "Stolper",
   editor_view_blocks: "Blokker",
   editor_view_circle: "Sirkel",
