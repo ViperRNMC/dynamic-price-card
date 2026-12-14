@@ -821,7 +821,7 @@ class PriceTimelineCard extends i {
     if (contentOverflows) {
       density = height <= 340 ? "compact" : "short";
     } else if (current) {
-      density = height <= 340 ? "compact" : height <= 420 ? "short" : null;
+      density = height <= 340 ? "compact" : height < 420 ? "short" : null;
     }
 
     if (density !== current) {
@@ -837,7 +837,9 @@ class PriceTimelineCard extends i {
     return i$3`
             :host {
               display:block;
+              height:100%;
               min-width:0;
+              min-height:0;
               --color-bg-light:#fff;
               --color-text-light:#000;
               --color-subtle-light:#666;
