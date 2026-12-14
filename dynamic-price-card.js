@@ -711,6 +711,7 @@ class PriceTimelineCard extends i {
     super();
     this._dayOffset = 0; // 0 = today, 1 = tomorrow, 2 = both
     this._animating = false;
+    this._layoutObserver = null;
   }
 
   static get colorSchemes() {
@@ -774,6 +775,11 @@ class PriceTimelineCard extends i {
   connectedCallback() {
     super.connectedCallback();
 
+    if (typeof ResizeObserver !== "undefined") {
+      this._layoutObserver = new ResizeObserver(() => this._updateLayoutDensity());
+      this._layoutObserver.observe(this);
+    }
+
     const now = new Date();
     const msToNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds();
 
@@ -788,6 +794,8 @@ class PriceTimelineCard extends i {
 
   disconnectedCallback() {
     super.disconnectedCallback();
+    this._layoutObserver?.disconnect();
+    this._layoutObserver = null;
     if (this._autoUpdateInterval) {
       clearInterval(this._autoUpdateInterval);
       this._autoUpdateInterval = null;
@@ -795,14 +803,41 @@ class PriceTimelineCard extends i {
   }
 
   updated(changedProps) {
-       if (changedProps.has('theme')) {
-        this._applyTheme();
+    if (changedProps.has("theme")) {
+      this._applyTheme();
+    }
+    this._updateLayoutDensity();
+  }
+
+  _updateLayoutDensity() {
+    const card = this.shadowRoot?.querySelector("ha-card");
+    const height = this.clientHeight;
+    if (!card || height <= 0) return;
+
+    const current = this.getAttribute("data-card-density");
+    const contentOverflows = card.scrollHeight > card.clientHeight + 4;
+    let density = current;
+
+    if (contentOverflows) {
+      density = height <= 340 ? "compact" : "short";
+    } else if (current) {
+      density = height <= 340 ? "compact" : height <= 420 ? "short" : null;
+    }
+
+    if (density !== current) {
+      if (density) {
+        this.setAttribute("data-card-density", density);
+      } else {
+        this.removeAttribute("data-card-density");
       }
+    }
   }
 
   static get styles() {
     return i$3`
             :host {
+              display:block;
+              min-width:0;
               --color-bg-light:#fff;
               --color-text-light:#000;
               --color-subtle-light:#666;
@@ -830,7 +865,11 @@ class PriceTimelineCard extends i {
             ha-card {
               box-sizing:border-box;
               width:100%;
+              height:100%;
               min-width:0;
+              min-height:0;
+              display:flex;
+              flex-direction:column;
               overflow:hidden;
               background:var(--card-bg);
               padding:var(--ha-card-padding, 16px);
@@ -839,10 +878,20 @@ class PriceTimelineCard extends i {
             }
 
             .card-content {
+              display:flex;
+              flex:1 1 auto;
+              flex-direction:column;
               box-sizing:border-box;
               width:100%;
               min-width:0;
+              min-height:0;
               container:price-card / inline-size;
+            }
+
+            .card-main {
+              flex:1 1 auto;
+              min-width:0;
+              min-height:0;
             }
 
             .header {
@@ -883,7 +932,7 @@ class PriceTimelineCard extends i {
               overflow-wrap:anywhere;
               display:-webkit-box;
               -webkit-box-orient:vertical;
-              -webkit-line-clamp:2;
+              -webkit-line-clamp:3;
               overflow:hidden;
             }
 
@@ -979,7 +1028,9 @@ class PriceTimelineCard extends i {
 
             .cheapest-range {
               color:var(--success-color, var(--state-icon-active-color, var(--card-text)));
-              font-size:clamp(16px, 5cqw, 32px);
+              max-width:100%;
+              min-width:0;
+              font-size:clamp(16px, 4cqw, 28px);
               font-weight:700;
               font-variant-numeric:tabular-nums;
               overflow-wrap:anywhere;
@@ -1194,6 +1245,41 @@ class PriceTimelineCard extends i {
               opacity:1;
             }
 
+            .dynamic-legend {
+              display:flex;
+              flex-wrap:wrap;
+              justify-content:center;
+              gap:8px 18px;
+              margin-top:12px;
+              color:var(--card-subtle);
+              font-size:12px;
+            }
+
+            .dynamic-legend span {
+              display:flex;
+              align-items:center;
+              gap:6px;
+            }
+
+            .legend-dot {
+              width:8px;
+              height:8px;
+              border-radius:50%;
+              display:inline-block;
+            }
+
+            .legend-dot.cheap {
+              background:var(--price-cheap-color);
+            }
+
+            .legend-dot.normal {
+              background:var(--price-normal-color);
+            }
+
+            .legend-dot.expensive {
+              background:var(--price-expensive-color);
+            }
+
             .slot:first-child {
               border-top-left-radius:5px;
               border-bottom-left-radius:5px;
@@ -1234,7 +1320,7 @@ class PriceTimelineCard extends i {
               margin:6px 0 0;
             }
 
-            @container price-card (max-width: 480px) {
+            @container price-card (max-width: 360px) {
               .dynamic-summary {
                 grid-template-columns:minmax(0, 1fr);
                 gap:10px;
@@ -1267,6 +1353,10 @@ class PriceTimelineCard extends i {
             }
 
             @container price-card (max-width: 340px) {
+              .dynamic-legend {
+                display:none;
+              }
+
               .classic-range {
                 display:none;
               }
@@ -1278,6 +1368,206 @@ class PriceTimelineCard extends i {
               .timeline-labels {
                 font-size:11px;
               }
+            }
+
+            @container price-card (max-width: 480px) {
+              .dynamic-title {
+                flex-basis:100%;
+              }
+
+              .dynamic-title .title-text {
+                -webkit-line-clamp:1;
+              }
+
+              .period-control {
+                flex:1 1 100%;
+              }
+
+              .period-control button {
+                flex:1 1 auto;
+              }
+
+              .cheap-phases th:nth-child(2),
+              .cheap-phases td:nth-child(2),
+              .cheap-phases th:nth-child(6),
+              .cheap-phases td:nth-child(6) {
+                display:none;
+              }
+
+              .cheap-phases th,
+              .cheap-phases td {
+                padding:2px;
+                font-size:11px;
+              }
+            }
+
+            @container price-card (max-width: 340px) {
+              .cheap-phases th:nth-child(5),
+              .cheap-phases td:nth-child(5) {
+                display:none;
+              }
+            }
+
+            :host([data-card-density="short"]) ha-card {
+              padding:10px;
+            }
+
+            :host([data-card-density="short"]) .dynamic-heading,
+            :host([data-card-density="short"]) .dynamic-summary {
+              margin-bottom:6px;
+            }
+
+            :host([data-card-density="short"]) .hero-price {
+              font-size:clamp(22px, 5cqw, 36px);
+            }
+
+            :host([data-card-density="short"]) .timeline {
+              height:clamp(36px, 8cqw, 64px);
+              margin:6px 0;
+            }
+
+            :host([data-card-density="short"]) .bars-wrapper {
+              height:clamp(32px, 8cqw, 56px);
+              margin:8px 0;
+            }
+
+            :host([data-card-density="short"]) .block {
+              height:16px;
+            }
+
+            :host([data-card-density="short"]) .bar-labels,
+            :host([data-card-density="short"]) .blocks-time-labels,
+            :host([data-card-density="short"]) .dynamic-legend {
+              display:none;
+            }
+
+            :host([data-card-density="short"]) .circle-container {
+              width:min(100%, 112px);
+            }
+
+            :host([data-card-density="short"]) .card-main > svg {
+              max-height:180px;
+            }
+
+            :host([data-card-density="short"]) .graph-summary h3,
+            :host([data-card-density="short"]) .graph-summary h5 {
+              font-size:clamp(11px, 3cqw, 14px);
+            }
+
+            :host([data-card-density="compact"]) ha-card {
+              padding:6px;
+            }
+
+            :host([data-card-density="compact"]) .card-main {
+              overflow:hidden;
+            }
+
+            :host([data-card-density="compact"]) .dynamic-heading {
+              gap:4px;
+              margin-bottom:4px;
+            }
+
+            :host([data-card-density="compact"]) .dynamic-title .title-text,
+            :host([data-card-density="compact"]) .summary-label,
+            :host([data-card-density="compact"]) .current-period,
+            :host([data-card-density="compact"]) .cheapest-price,
+            :host([data-card-density="compact"]) .timeline-labels,
+            :host([data-card-density="compact"]) .scale,
+            :host([data-card-density="compact"]) .dynamic-legend,
+            :host([data-card-density="compact"]) .bar-labels,
+            :host([data-card-density="compact"]) .blocks-time-labels,
+            :host([data-card-density="compact"]) .cheap-phases,
+            :host([data-card-density="compact"]) .slider-container {
+              display:none;
+            }
+
+            :host([data-card-density="compact"]) .dynamic-summary {
+              grid-template-columns:repeat(2, minmax(0, 1fr));
+              gap:6px;
+              margin-bottom:2px;
+            }
+
+            :host([data-card-density="compact"]) .cheapest-panel {
+              border:0;
+              padding:0;
+            }
+
+            :host([data-card-density="compact"]) .cheapest-panel .leaf {
+              font-size:16px;
+            }
+
+            :host([data-card-density="compact"]) .hero-price {
+              font-size:clamp(18px, 5cqw, 28px);
+            }
+
+            :host([data-card-density="compact"]) .hero-price small {
+              font-size:0.38em;
+            }
+
+            :host([data-card-density="compact"]) .cheapest-range {
+              font-size:clamp(14px, 4cqw, 22px);
+              margin:2px 0;
+            }
+
+            :host([data-card-density="compact"]) .timeline {
+              height:clamp(24px, 7cqw, 38px);
+              margin:4px 0;
+            }
+
+            :host([data-card-density="compact"]) .bars-wrapper {
+              height:clamp(24px, 7cqw, 38px);
+              margin:4px 0;
+            }
+
+            :host([data-card-density="compact"]) .bar-header {
+              margin-bottom:4px;
+            }
+
+            :host([data-card-density="compact"]) .bar-title {
+              display:none;
+            }
+
+            :host([data-card-density="compact"]) .blocks-container {
+              gap:0;
+              padding:2px 0;
+            }
+
+            :host([data-card-density="compact"]) .block {
+              height:12px;
+            }
+
+            :host([data-card-density="compact"]) .circle-container {
+              width:min(100%, 80px);
+            }
+
+            :host([data-card-density="compact"]) .circle-text .value {
+              font-size:18px;
+            }
+
+            :host([data-card-density="compact"]) .circle-text .unit,
+            :host([data-card-density="compact"]) .circle-text .time {
+              font-size:10px;
+            }
+
+            :host([data-card-density="compact"]) .card-main > svg {
+              max-height:100px;
+            }
+
+            :host([data-card-density="compact"]) .graph-summary h3 {
+              display:none;
+            }
+
+            :host([data-card-density="compact"]) .graph-summary h5 {
+              font-size:11px;
+            }
+
+            :host([data-card-density="compact"]) .toggle-button {
+              height:26px;
+            }
+
+            :host([data-card-density="compact"]) .toggle-button span,
+            :host([data-card-density="compact"]) .period-control button {
+              font-size:11px;
             }
 
             .scale .tick {
@@ -1470,13 +1760,15 @@ class PriceTimelineCard extends i {
               font-size: 0.75em; 
               opacity: 0.85;    
               max-width:100%;
-              overflow-x:auto;
+              min-width:0;
+              overflow:hidden;
             }
             
             .cheap-phases table {
               width: 100%;
-              min-width:420px;
+              min-width:0;
               border-collapse: collapse;
+              table-layout:fixed;
             }
             
             .cheap-phases th,
@@ -2684,6 +2976,11 @@ class PriceTimelineCard extends i {
           b`<span>${String(hour).padStart(2, "0")}:00</span>`
         )}
       </div>
+      <div class="dynamic-legend">
+        <span><i class="legend-dot cheap"></i>${localize("label_cheap", lang)}</span>
+        <span><i class="legend-dot normal"></i>${localize("label_normal", lang)}</span>
+        <span><i class="legend-dot expensive"></i>${localize("label_expensive", lang)}</span>
+      </div>
     `;
   }
 
@@ -3102,7 +3399,7 @@ class PriceTimelineCard extends i {
   _renderChart(data, dataIntervalls, currentIndex, avg, lang) {
     const circleColor = data[currentIndex].price_per_kwh > avg ? "var(--orange)" : "var(--turquoise)";
     return b`
-                <div>
+                <div class="graph-summary">
                     <h3 style="margin: 0px">${localize("label_average_price", lang)}: <span id="avgText">${(avg * 100).toFixed(1)} ${this._getCurrency(lang)}</span></h3>
                     <h5 style="margin: 0px; color:${circleColor}">${localize("label_price", lang)}: <span>${(data[currentIndex].price_per_kwh * 100).toFixed(1)} ${this._getCurrency(lang)} (${this._getDataTimeLabel(data, currentIndex)})</span></h5>
                 </div>
@@ -3163,7 +3460,7 @@ class PriceTimelineCard extends i {
       return b`<ha-card>${this._renderNoPrices(lang)}</ha-card>`;
     }
 
-    const supportsSlider = ["bar", "blocks", "circle", "graph"].includes(this.config.view);
+    const supportsSlider = ["overview", "timeline", "bar", "blocks", "circle", "graph"].includes(this.config.view);
     const sliderEnabled = supportsSlider && this.config.display_settings?.slider;
     const resolvedIndex = sliderEnabled
       ? (typeof this.selectedIndex === "number" ? this.selectedIndex : this._getCurrentDataIndex(data, new Date()))
@@ -3209,7 +3506,7 @@ class PriceTimelineCard extends i {
     return b`
         <ha-card>
                 <div class="card-content">
-                  <div @pointerup=${(ev) => this._onTap(ev)}>${cardContent}</div>
+                  <div class="card-main" @pointerup=${(ev) => this._onTap(ev)}>${cardContent}</div>
                   ${showCheapPhases ? this._renderCheapTimes(dataIntervalls) : ""}
                   ${this.config.navigation_settings?.day_switch && !["graph", "overview", "timeline", "classic_timeline"].includes(this.config.view) ? this._renderToggler(lang) : ""}
                   ${sliderEnabled ? this._renderSlider(data, currentIndex) : ""}
@@ -3247,6 +3544,34 @@ class PriceTimelineCard extends i {
 
   static getStubConfig(hass) {
     return { price: getAutoDetectedPriceEntity(hass?.states ?? {}) };
+  }
+
+  getGridOptions() {
+    return {
+      columns: 12,
+      rows: 6,
+      min_columns: 3,
+      max_columns: 12,
+      min_rows: 2,
+      max_rows: 8,
+    };
+  }
+
+  getCardSize() {
+    const view = this.config?.view ?? "overview";
+    const baseSize = {
+      overview: 6,
+      timeline: 6,
+      classic_timeline: 4,
+      graph: 7,
+      circle: 3,
+      bar: 3,
+      blocks: 3,
+    }[view] ?? 6;
+
+    return baseSize +
+      (this.config?.price_optimization?.cheap_times ? 2 : 0) +
+      (this.config?.display_settings?.slider ? 1 : 0);
   }
 }
 
@@ -3366,7 +3691,7 @@ class PriceTimelineEditor extends i {
     const mode = this._config.view === "timeline" ? "overview" : this._config.view || "overview";
     const hasCheapestWindow = ["overview", "classic_timeline"].includes(mode);
     const hasCurrencySetting = !hasCheapestWindow;
-    const supportsSlider = ["bar", "blocks", "circle", "graph"].includes(mode);
+    const supportsSlider = ["overview", "timeline", "bar", "blocks", "circle", "graph"].includes(mode);
     const supportsCheapPhases = ["bar", "blocks", "graph"].includes(mode);
     const supportsCheapHighlight = ["overview", "classic_timeline", "bar", "blocks", "graph"].includes(mode);
     const supportsColorScheme = ["bar", "blocks", "circle", "graph"].includes(mode);

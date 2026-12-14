@@ -10,6 +10,7 @@ A Home Assistant Lovelace card for dynamic electricity prices. View current and 
 ## Features
 
 - Responsive price overview, classic timeline, bar, blocks, circle, and graph views
+- Resizable Home Assistant Sections cards that compress charts and hide secondary details when space is limited
 - Hourly and quarter-hourly prices
 - Today/tomorrow navigation and cheapest-window highlighting
 - Automatic detection of compatible price sensors in the visual editor
