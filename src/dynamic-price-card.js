@@ -492,9 +492,9 @@ class PriceTimelineCard extends LitElement {
             .timeline {
               display:flex;
               align-items:flex-end;
-              gap:clamp(1px, 0.5cqw, 4px);
-              margin:8px 0 12px;
-              height:clamp(52px, 12cqw, 92px);
+              gap:clamp(1px, 0.3cqw, 2px);
+              margin:10px 0 12px;
+              height:clamp(52px, 11cqw, 96px);
               min-width:0;
               overflow:hidden;
               position:relative;
@@ -502,25 +502,22 @@ class PriceTimelineCard extends LitElement {
             }
 
             .slot {
-              flex:1;
+              flex:1 1 0;
               opacity:1;
               position:relative;
-              min-width:2px;
+              min-width:0;
               border-radius:5px 5px 2px 2px;
             }
 
-            .slot.cheap,
-            .legend-dot.cheap {
+            .slot.cheap {
               background:var(--price-cheap-color);
             }
 
-            .slot.normal,
-            .legend-dot.normal {
+            .slot.normal {
               background:var(--price-normal-color);
             }
 
-            .slot.expensive,
-            .legend-dot.expensive {
+            .slot.expensive {
               background:var(--price-expensive-color);
             }
 
@@ -528,28 +525,6 @@ class PriceTimelineCard extends LitElement {
               outline:2px solid var(--cheap-highlight-color, var(--price-cheap-color));
               outline-offset:2px;
               opacity:1;
-            }
-
-            .dynamic-legend {
-              display:flex;
-              justify-content:center;
-              gap:18px;
-              margin-top:12px;
-              color:var(--card-subtle);
-              font-size:12px;
-            }
-
-            .dynamic-legend span {
-              display:flex;
-              align-items:center;
-              gap:6px;
-            }
-
-            .legend-dot {
-              width:8px;
-              height:8px;
-              border-radius:50%;
-              display:inline-block;
             }
 
             .slot:first-child {
@@ -625,10 +600,6 @@ class PriceTimelineCard extends LitElement {
             }
 
             @container price-card (max-width: 340px) {
-              .dynamic-legend {
-                display:none;
-              }
-
               .classic-range {
                 display:none;
               }
@@ -2045,11 +2016,6 @@ class PriceTimelineCard extends LitElement {
         ${[0, 6, 12, 18, 24].map((hour) =>
           html`<span>${String(hour).padStart(2, "0")}:00</span>`
         )}
-      </div>
-      <div class="dynamic-legend">
-        <span><i class="legend-dot cheap"></i>${localize("label_cheap", lang)}</span>
-        <span><i class="legend-dot normal"></i>${localize("label_normal", lang)}</span>
-        <span><i class="legend-dot expensive"></i>${localize("label_expensive", lang)}</span>
       </div>
     `;
   }
