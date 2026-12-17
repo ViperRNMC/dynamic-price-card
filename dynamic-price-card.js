@@ -46,11 +46,16 @@ var en = {
   label_cheap: "Cheap",
   label_normal: "Normal",
   label_expensive: "Expensive",
+  label_card_title: "Dynamic electricity price",
   editor_theme_light: "Light",
   editor_theme_dark: "Dark",
   editor_theme_system: "System",
   editor_price_label: "Price sensor",
   editor_price_desc: "Compatible dynamic-price sensors are detected automatically; otherwise select one with hourly or quarter-hourly price data.",
+  editor_title_label: "Card title",
+  editor_title_desc: "Optional title shown above every card view. Defaults to the sensor name.",
+  editor_icon_label: "Title icon",
+  editor_icon_desc: "Material Design Icon (MDI) shown next to the title.",
   editor_window_hours_label: "Cheapest window (hours)",
   editor_window_hours_desc: "Number of consecutive hours used to find the cheapest period",
   editor_average_label: "Optional: Average value",
@@ -358,6 +363,7 @@ var nl = {
   label_cheap: "Goedkoop",
   label_normal: "Normaal",
   label_expensive: "Duur",
+  label_card_title: "Dynamische stroomprijs",
   label_average_price: "Gemiddelde prijs",
   label_price: "Prijs",
   label_day: "Dag",
@@ -370,6 +376,10 @@ var nl = {
   editor_theme_system: "Systeem",
   editor_price_label: "Prijs-sensor",
   editor_price_desc: "Geschikte dynamische prijssensoren worden automatisch herkend; kies anders een sensor met uur- of kwartierprijzen.",
+  editor_title_label: "Kaarttitel",
+  editor_title_desc: "Optionele titel boven elke kaartweergave. Standaard wordt de sensornaam gebruikt.",
+  editor_icon_label: "Titelicoon",
+  editor_icon_desc: "Material Design-icoon (MDI) naast de titel.",
   editor_window_hours_label: "Goedkoopste periode (uren)",
   editor_window_hours_desc: "Aantal opeenvolgende uren om de goedkoopste periode te bepalen",
   editor_average_label: "Optioneel: Gemiddelde waarde",
@@ -918,15 +928,15 @@ class PriceTimelineCard extends i {
               flex:1 1 200px;
               min-width:0;
               gap:8px;
-              font-size:clamp(15px, 3cqw, 18px);
+              font-size:clamp(16px, 3.2cqw, 22px);
               font-weight:600;
               text-align:left;
             }
 
-            .dynamic-title .bolt {
+            .dynamic-title ha-icon {
               flex:0 0 auto;
               color:var(--primary-color);
-              font-size:1.25em;
+              --mdc-icon-size:1.15em;
             }
 
             .dynamic-title .title-text {
@@ -994,7 +1004,7 @@ class PriceTimelineCard extends i {
               gap:0 6px;
               min-width:0;
               color:var(--success-color, var(--state-icon-active-color, var(--card-text)));
-              font-size:clamp(26px, 7cqw, 48px);
+              font-size:clamp(30px, 8cqw, 56px);
               font-weight:750;
               line-height:1.12;
               font-variant-numeric:tabular-nums;
@@ -1032,7 +1042,7 @@ class PriceTimelineCard extends i {
               color:var(--success-color, var(--state-icon-active-color, var(--card-text)));
               max-width:100%;
               min-width:0;
-              font-size:clamp(16px, 4cqw, 28px);
+              font-size:clamp(20px, 5.5cqw, 38px);
               font-weight:700;
               font-variant-numeric:tabular-nums;
               overflow-wrap:anywhere;
@@ -1322,7 +1332,29 @@ class PriceTimelineCard extends i {
               margin:6px 0 0;
             }
 
+            .overview-main {
+              display:flex;
+              flex-direction:column;
+              justify-content:space-between;
+            }
+
+            .overview-main .dynamic-summary {
+              flex:0 0 auto;
+              min-height:220px;
+              align-items:center;
+              margin-bottom:0;
+            }
+
+            .overview-main .timeline {
+              height:clamp(72px, 18cqw, 132px);
+            }
+
             @container price-card (max-width: 360px) {
+              .overview-main .dynamic-summary {
+                flex:0 0 auto;
+                min-height:0;
+              }
+
               .dynamic-summary {
                 grid-template-columns:minmax(0, 1fr);
                 gap:10px;
@@ -1389,25 +1421,6 @@ class PriceTimelineCard extends i {
                 flex:1 1 auto;
               }
 
-              .cheap-phases th:nth-child(2),
-              .cheap-phases td:nth-child(2),
-              .cheap-phases th:nth-child(6),
-              .cheap-phases td:nth-child(6) {
-                display:none;
-              }
-
-              .cheap-phases th,
-              .cheap-phases td {
-                padding:2px;
-                font-size:11px;
-              }
-            }
-
-            @container price-card (max-width: 340px) {
-              .cheap-phases th:nth-child(5),
-              .cheap-phases td:nth-child(5) {
-                display:none;
-              }
             }
 
             :host([data-card-density="short"]) ha-card {
@@ -1417,6 +1430,11 @@ class PriceTimelineCard extends i {
             :host([data-card-density="short"]) .dynamic-heading,
             :host([data-card-density="short"]) .dynamic-summary {
               margin-bottom:6px;
+            }
+
+            :host([data-card-density="short"]) .overview-main .dynamic-summary {
+              flex:0 0 auto;
+              min-height:0;
             }
 
             :host([data-card-density="short"]) .hero-price {
@@ -1469,7 +1487,10 @@ class PriceTimelineCard extends i {
               margin-bottom:4px;
             }
 
-            :host([data-card-density="compact"]) .dynamic-title .title-text,
+            :host([data-card-density="compact"]) .dynamic-title .title-text {
+              -webkit-line-clamp:1;
+            }
+
             :host([data-card-density="compact"]) .summary-label,
             :host([data-card-density="compact"]) .current-period,
             :host([data-card-density="compact"]) .cheapest-price,
@@ -1478,7 +1499,6 @@ class PriceTimelineCard extends i {
             :host([data-card-density="compact"]) .dynamic-legend,
             :host([data-card-density="compact"]) .bar-labels,
             :host([data-card-density="compact"]) .blocks-time-labels,
-            :host([data-card-density="compact"]) .cheap-phases,
             :host([data-card-density="compact"]) .slider-container {
               display:none;
             }
@@ -1641,11 +1661,17 @@ class PriceTimelineCard extends i {
             }
 
             .slider-container {
+              display:flex;
+              align-items:stretch;
+              width:100%;
+              min-width:0;
               margin-top:4px;
             }
 
             input[type="range"] {
+              flex:1 1 100%;
               width:100%;
+              min-width:0;
               height:6px;
               border-radius:5px;
               background:var(--primary-color);
@@ -1758,40 +1784,56 @@ class PriceTimelineCard extends i {
               color: #333;
             }
             
-             .cheap-phases {
-              font-size: 0.75em; 
-              opacity: 0.85;    
-              max-width:100%;
+            .cheap-times-summary {
+              display:flex;
+              align-items:center;
+              gap:6px;
+              box-sizing:border-box;
+              width:100%;
+              min-width:0;
+              height:24px;
+              margin-top:2px;
+              overflow:hidden;
+              color:var(--card-subtle);
+              font-size:12px;
+              white-space:nowrap;
+            }
+
+            .cheap-times-icon,
+            .cheap-times-label,
+            .current-price-summary {
+              flex:0 0 auto;
+            }
+
+            .current-price-summary {
+              overflow:hidden;
+              color:var(--card-text);
+              font-variant-numeric:tabular-nums;
+              text-overflow:ellipsis;
+            }
+
+            .cheap-times-icon {
+              margin-left:auto;
+              color:var(--success-color, var(--primary-color));
+            }
+
+            .cheap-times-ranges {
+              display:flex;
+              flex:0 1 auto;
+              gap:5px;
               min-width:0;
               overflow:hidden;
             }
-            
-            .cheap-phases table {
-              width: 100%;
-              min-width:0;
-              border-collapse: collapse;
-              table-layout:fixed;
-            }
-            
-            .cheap-phases th,
-            .cheap-phases td {
-              padding: 2px 4px;
-              text-align: center;
-              white-space: nowrap;
-            }
-            
-            .cheap-phases th {
-              font-weight: 500;
-              opacity: 0.6;
-              border-bottom: 1px solid rgba(120,120,120, 0.2);
-            }
-            
-            .cheap-phases td {
-              opacity: 0.9;
-            }
-            
-            .cheap-phases tr + tr td {
-              border-top: 1px solid rgba(120,120,120, 0.08);
+
+            .cheap-time-chip {
+              flex:0 0 auto;
+              max-width:100%;
+              overflow:hidden;
+              padding:2px 6px;
+              border-radius:999px;
+              background:rgba(125, 139, 158, 0.14);
+              color:var(--primary-text-color, var(--card-text));
+              text-overflow:ellipsis;
             }
             
             /* --- Bar View --- */
@@ -1928,17 +1970,36 @@ class PriceTimelineCard extends i {
               z-index: 10;
             }
             
+            .block.current {
+              outline:2px solid var(--info-color, #2196f3);
+              outline-offset:-2px;
+              z-index:1;
+            }
+
             .block.current::before {
               content: '';
               position: absolute;
-              top: -12px;
+              top: -14px;
               left: 50%;
               transform: translateX(-50%);
               width: 0;
               height: 0;
-              border-left: 6px solid transparent;
-              border-right: 6px solid transparent;
-              border-top: 8px solid var(--primary-color);
+              border-left: 8px solid transparent;
+              border-right: 8px solid transparent;
+              border-top: 11px solid var(--info-color, #2196f3);
+              filter: drop-shadow(0 1px 2px var(--card-bg));
+              z-index:1;
+            }
+
+            .block.current::after {
+              content:"";
+              position:absolute;
+              top:-4px;
+              left:50%;
+              width:2px;
+              height:4px;
+              background:var(--info-color, #2196f3);
+              transform:translateX(-50%);
             }
             
             .blocks-time-labels {
@@ -1999,6 +2060,7 @@ class PriceTimelineCard extends i {
     this.config = {
       ...config,
       price,
+      icon: config.icon ?? "mdi:currency-eur",
       view: config.view === "timeline" ? "overview" : config.view ?? "overview",
       window_hours: config.window_hours ?? 2,
       navigation_settings: {
@@ -2828,60 +2890,65 @@ class PriceTimelineCard extends i {
   //SLIDER
   //---------------------
   _renderSlider(data, currentIndex) {
-    return b` 
-        <div class="slider-container no-tap">
-           <input type="range" min="0" max="${data.length - 1}" .value="${currentIndex}" @input="${this._onSliderChange}" />
-        </div>
-       `
+    return b`
+      <div class="slider-container no-tap">
+        <input type="range" min="0" max="${data.length - 1}" .value="${currentIndex}" @input="${this._onSliderChange}" />
+      </div>
+    `;
   }
   
 
   // --------------------
   //CHEAPTIMES
   //---------------------
-  _renderCheapTimes(futurePhases) {
-    let index = 0;
-    if (Object.keys(futurePhases).length > 0) {
-      return b`
-            <div class="cheap-phases">
-              <table>
-                <thead>
-                  <tr>
-                    <th></th>
-                    <th>${localize("label_day", this._lang)}</th>
-                    <th>${localize("label_start", this._lang)}</th>
-                    <th>${localize("label_end", this._lang)}</th>
-                    <th>${localize("label_duration", this._lang)}</th>
-                    <th>${localize("label_name", this._lang)}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${Object.entries(futurePhases).map(([day, phases]) =>
-        phases.map((p) => {
-          const start = new Date(p.start);
-          const end = new Date(p.end);
-          const durationMs = end - start;
-          const mins = Math.round(durationMs / 60000);
-          const hours = Math.floor(mins / 60);
-          const rmins = mins % 60;
-          const durationStr = `${hours}h ${rmins}m`;
-          return b`
-                        <tr>
-                          <td>(${++index})</td>
-                          <td>${day}</td>
-                          <td>${start.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td>
-                          <td>${end.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td>
-                          <td>${durationStr}</td>
-                          <td>${p.name}</td>
-                        </tr>
-                      `;
-        })
-      )}
-                </tbody>
-              </table>
-            </div>
-          `;
-    }
+  _renderCheapTimes(futurePhases, data, selectedIndex) {
+    const locale = this._hass?.locale?.language || this._lang;
+    const today = new Date();
+    const todayKey = _localYYYYMMDD(today);
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const tomorrowKey = _localYYYYMMDD(tomorrow);
+    const formatTime = (date) =>
+      date.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: false });
+    const ranges = Object.entries(futurePhases).flatMap(([day, phases]) =>
+      phases.map((phase) => {
+        const start = new Date(phase.start);
+        const end = new Date(phase.end);
+        const dayLabel = day === todayKey
+          ? ""
+          : day === tomorrowKey
+            ? `${localize("editor_start_tomorrow", this._lang)} · `
+            : `${new Intl.DateTimeFormat(locale, { month: "short", day: "numeric" }).format(start)} · `;
+        return `${dayLabel}${formatTime(start)}–${formatTime(end)}`;
+      })
+    );
+
+    const selected = data[selectedIndex];
+    const selectedTime = selected
+      ? formatTime(new Date(selected.start_time))
+      : "";
+    const selectedPrice = selected
+      ? `${((selected.price_per_kwh * 100).toFixed(1)).replace(".", ",")} ${this._getCurrency(this._lang)}`
+      : "";
+    const selectedLabel = [selectedTime, selectedPrice].filter(Boolean).join(" · ");
+    const accessibleLabel = [
+      selectedLabel,
+      ranges.length ? `${localize("label_cheap", this._lang)}: ${ranges.join(", ")}` : "",
+    ].filter(Boolean).join(". ");
+    if (!accessibleLabel) return b``;
+
+    return b`
+      <div class="cheap-times-summary" role="note" aria-label="${accessibleLabel}" title="${accessibleLabel}">
+        <span class="current-price-summary" aria-live="polite">${selectedLabel}</span>
+        ${ranges.length ? b`
+          <span class="cheap-times-icon">🍃</span>
+          <strong class="cheap-times-label">${localize("label_cheap", this._lang)}</strong>
+          <div class="cheap-times-ranges">
+            ${ranges.map((range) => b`<span class="cheap-time-chip">${range}</span>`)}
+          </div>
+        ` : ""}
+      </div>
+    `;
   }
 
 
@@ -2904,28 +2971,11 @@ class PriceTimelineCard extends i {
       new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(value);
     const formatTime = (timestamp) =>
       new Date(timestamp).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: false });
-    const title = this.config.title ||
-      this._hass?.states?.[this.config.price]?.attributes?.friendly_name ||
-      "Dynamic electricity price";
     const cheapestRange = cheapest
       ? `${formatTime(cheapest.start)} – ${formatTime(cheapest.end)}`
       : localize("no_upcoming_window", lang);
-    const dayToggleEnabled = this.config.navigation_settings?.day_switch;
 
     return b`
-      <div class="dynamic-heading">
-        <div class="dynamic-title"><span class="bolt">ϟ</span><span class="title-text">${title}</span></div>
-        ${dayToggleEnabled ? b`
-          <div class="period-control no-tap">
-            <button class="${this._dayOffset === 0 ? "active" : ""}" @click=${() => this._setDayView(0)}>
-              ${localize("editor_start_today", lang)}
-            </button>
-            <button class="${this._dayOffset === 1 ? "active" : ""}" @click=${() => this._setDayView(1)}>
-              ${localize("editor_start_tomorrow", lang)}
-            </button>
-          </div>
-        ` : ""}
-      </div>
       <div class="dynamic-summary">
         <div class="current-price-panel">
           <div class="hero-price">
@@ -3014,25 +3064,8 @@ class PriceTimelineCard extends i {
     const dayLabel = this._dayOffset === 1
       ? localize("label_tomorrow_price", lang)
       : localize("label_today_price", lang);
-    const dayToggleEnabled = this.config.navigation_settings?.day_switch;
 
     return b`
-      <div class="dynamic-heading">
-        <div class="dynamic-title">
-          <span class="bolt">ϟ</span>
-          <span class="title-text">${dayLabel}</span>
-        </div>
-        ${dayToggleEnabled ? b`
-          <div class="period-control no-tap">
-            <button class="${this._dayOffset === 0 ? "active" : ""}" @click=${() => this._setDayView(0)}>
-              ${localize("editor_start_today", lang)}
-            </button>
-            <button class="${this._dayOffset === 1 ? "active" : ""}" @click=${() => this._setDayView(1)}>
-              ${localize("editor_start_tomorrow", lang)}
-            </button>
-          </div>
-        ` : ""}
-      </div>
       <div class="classic-timeline">
         <div class="classic-header">
           <div class="classic-current">
@@ -3180,7 +3213,7 @@ class PriceTimelineCard extends i {
     `;
   }
 
-  _renderBlocks(data, dataIntervalls, currentIndex, avg, lang) {
+  _renderBlocks(data, dataIntervalls, currentTimeIndex, avg, lang) {
     const currency = this._getCurrency(lang);
     const cheapHighlightColor = this._getCheapHighlightColor();
     
@@ -3203,7 +3236,7 @@ class PriceTimelineCard extends i {
         <div class="blocks-row">
           ${data.map((d, i) => {
               const globalIndex = i;
-              const isCurrent = globalIndex === currentIndex;
+              const isCurrent = globalIndex === currentTimeIndex;
               const isCheap = cheapSet.has(globalIndex);
               
               // Get color based on price using the same method as other views
@@ -3410,6 +3443,23 @@ class PriceTimelineCard extends i {
       ;
   }
 
+  _renderCardHeading(entity, lang) {
+    const configuredTitle = typeof this.config.title === "string" ? this.config.title.trim() : "";
+    const title = configuredTitle ||
+      entity.attributes?.friendly_name ||
+      localize("label_card_title", lang);
+    const icon = typeof this.config.icon === "string" ? this.config.icon : "";
+
+    return b`
+      <div class="dynamic-heading">
+        <div class="dynamic-title">
+          ${icon ? b`<ha-icon icon="${icon}"></ha-icon>` : ""}
+          <span class="title-text">${title}</span>
+        </div>
+      </div>
+    `;
+  }
+
   // ---------------------
   // RENDER
   // ---------------------
@@ -3462,6 +3512,7 @@ class PriceTimelineCard extends i {
       return b`<ha-card>${this._renderNoPrices(lang)}</ha-card>`;
     }
 
+    const isOverview = ["overview", "timeline"].includes(this.config.view);
     const supportsSlider = ["overview", "timeline", "bar", "blocks", "circle", "graph"].includes(this.config.view);
     const sliderEnabled = supportsSlider && this.config.display_settings?.slider;
     const resolvedIndex = sliderEnabled
@@ -3493,7 +3544,10 @@ class PriceTimelineCard extends i {
         cardContent = this._renderBar(data, dataIntervalls, currentIndex, avg, lang);
         break;
       case "blocks":
-        cardContent = this._renderBlocks(data, dataIntervalls, currentIndex, avg, lang);
+        const currentTimeIndex = this._dayOffset === 0
+          ? this._getCurrentDataIndex(data, new Date())
+          : -1;
+        cardContent = this._renderBlocks(data, dataIntervalls, currentTimeIndex, avg, lang);
         break;
       case "graph":
         cardContent = this._renderChart(data, dataIntervalls, currentIndex, avg, lang);
@@ -3504,13 +3558,19 @@ class PriceTimelineCard extends i {
 
     const showCheapPhases = this.config.price_optimization?.cheap_times === true &&
       ["bar", "blocks", "graph"].includes(this.config.view);
+    const showPriceSummary = this.config.view === "blocks";
+    const showDayToggle = this.config.navigation_settings?.day_switch &&
+      this.config.view !== "graph";
 
     return b`
         <ha-card>
                 <div class="card-content">
-                  <div class="card-main" @pointerup=${(ev) => this._onTap(ev)}>${cardContent}</div>
-                  ${showCheapPhases ? this._renderCheapTimes(dataIntervalls) : ""}
-                  ${this.config.navigation_settings?.day_switch && !["graph", "overview", "timeline", "classic_timeline"].includes(this.config.view) ? this._renderToggler(lang) : ""}
+                  ${this._renderCardHeading(entity, lang)}
+                  <div class="card-main ${isOverview ? "overview-main" : ""}" @pointerup=${(ev) => this._onTap(ev)}>${cardContent}</div>
+                  ${showCheapPhases || showPriceSummary
+                    ? this._renderCheapTimes(showCheapPhases ? dataIntervalls : {}, data, currentIndex)
+                    : ""}
+                  ${showDayToggle ? this._renderToggler(lang) : ""}
                   ${sliderEnabled ? this._renderSlider(data, currentIndex) : ""}
                 </div>
            </ha-card>
@@ -3571,9 +3631,7 @@ class PriceTimelineCard extends i {
       blocks: 3,
     }[view] ?? 6;
 
-    return baseSize +
-      (this.config?.price_optimization?.cheap_times ? 2 : 0) +
-      (this.config?.display_settings?.slider ? 1 : 0);
+    return baseSize + (this.config?.display_settings?.slider ? 1 : 0);
   }
 }
 
@@ -3709,6 +3767,8 @@ class PriceTimelineEditor extends i {
 
     const schema = [
       { name: "price", selector: priceSelector },
+      { name: "title", selector: { text: {} } },
+      { name: "icon", selector: { icon: {} } },
       {
         name: "price_settings",
         type: "expandable",
@@ -3839,6 +3899,8 @@ class PriceTimelineEditor extends i {
     // Structure data to match expandable sections
     const data = {
       price: this._config.price || this._config.entity || "",
+      title: this._config.title ?? "",
+      icon: this._config.icon ?? "mdi:currency-eur",
       price_settings: {
         ...(hasCheapestWindow ? { window_hours: this._config.window_hours ?? 2 } : {}),
         ...(mode === "graph" ? { average: this._config.average } : {}),

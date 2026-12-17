@@ -13,6 +13,8 @@ A Home Assistant Lovelace card for dynamic electricity prices. View current and 
 - Resizable Home Assistant Sections cards that compress charts and hide secondary details when space is limited
 - Hourly and quarter-hourly prices
 - Today/tomorrow navigation and cheapest-window highlighting
+- Configurable title and MDI icon shared across every view
+- Blocks view keeps the current hour highlighted while the slider reports the selected time and price
 - Automatic detection of compatible price sensors in the visual editor
 - Direct support for Frank Energie `raw_today` and `raw_tomorrow`
 - Also accepts `data` and `prices` sensor attributes
@@ -26,7 +28,7 @@ In HACS, add `ViperRNMC/dynamic-price-card` as a custom **Plugin** repository, t
 1. Edit a dashboard and select **Add card**.
 2. Choose **Dynamic Price Card**.
 3. If one compatible price sensor is found, it is selected automatically. If multiple are found, choose one in **Price sensor**. If none are found, select a sensor manually.
-4. Choose a view in **Display Settings** and adjust other options as needed.
+4. Choose a view in **Display Settings**, customize the title and MDI icon, and adjust other options as needed.
 5. Save the card.
 
 Available views are **Price Overview**, **Classic Timeline**, **Bar**, **Blocks**, **Circle**, and **Graph**. Existing dashboards using `view: timeline` continue to work and display the Price Overview.
