@@ -46,14 +46,13 @@ var en = {
   label_cheap: "Cheap",
   label_normal: "Normal",
   label_expensive: "Expensive",
-  label_card_title: "Dynamic electricity price",
   editor_theme_light: "Light",
   editor_theme_dark: "Dark",
   editor_theme_system: "System",
   editor_price_label: "Price sensor",
   editor_price_desc: "Compatible dynamic-price sensors are detected automatically; otherwise select one with hourly or quarter-hourly price data.",
   editor_title_label: "Card title",
-  editor_title_desc: "Optional title shown above every card view. Defaults to the sensor name.",
+  editor_title_desc: "Optional title shown above every card view. Leave empty to hide it.",
   editor_icon_label: "Title icon",
   editor_icon_desc: "Material Design Icon (MDI) shown next to the title.",
   editor_window_hours_label: "Cheapest window (hours)",
@@ -64,6 +63,7 @@ var en = {
   editor_theme_desc: "Display mode of the card.",
   editor_start_today: "Today",
   editor_start_tomorrow: "Tomorrow",
+  editor_start_from_now: "From now · 24h",
   editor_start_yesterday: "Yesterday",
   editor_start_view_label: "Start View",
   editor_start_view_desc: "The view that should be displayed by default",
@@ -363,7 +363,6 @@ var nl = {
   label_cheap: "Goedkoop",
   label_normal: "Normaal",
   label_expensive: "Duur",
-  label_card_title: "Dynamische stroomprijs",
   label_average_price: "Gemiddelde prijs",
   label_price: "Prijs",
   label_day: "Dag",
@@ -377,7 +376,7 @@ var nl = {
   editor_price_label: "Prijs-sensor",
   editor_price_desc: "Geschikte dynamische prijssensoren worden automatisch herkend; kies anders een sensor met uur- of kwartierprijzen.",
   editor_title_label: "Kaarttitel",
-  editor_title_desc: "Optionele titel boven elke kaartweergave. Standaard wordt de sensornaam gebruikt.",
+  editor_title_desc: "Optionele titel boven elke kaartweergave. Laat leeg om de titel te verbergen.",
   editor_icon_label: "Titelicoon",
   editor_icon_desc: "Material Design-icoon (MDI) naast de titel.",
   editor_window_hours_label: "Goedkoopste periode (uren)",
@@ -388,6 +387,7 @@ var nl = {
   editor_theme_desc: "Weergavemodus van de kaart.",
   editor_start_today: "Vandaag",
   editor_start_tomorrow: "Morgen",
+  editor_start_from_now: "Vanaf nu · 24 uur",
   editor_start_yesterday: "Gisteren",
   editor_start_view_label: "Startweergave",
   editor_start_view_desc: "Weergave die standaard wordt getoond",
@@ -719,7 +719,7 @@ class PriceTimelineCard extends i {
 
   constructor() {
     super();
-    this._dayOffset = 0; // 0 = today, 1 = tomorrow, 2 = both
+    this._dayOffset = 0; // 0 = today, 1 = tomorrow, 2 = next 24 hours, 3 = multiple days
     this._animating = false;
     this._layoutObserver = null;
   }
@@ -1583,11 +1583,6 @@ class PriceTimelineCard extends i {
               font-size:11px;
             }
 
-            :host([data-card-density="compact"]) .toggle-button {
-              height:26px;
-            }
-
-            :host([data-card-density="compact"]) .toggle-button span,
             :host([data-card-density="compact"]) .period-control button {
               font-size:11px;
             }
@@ -1730,58 +1725,17 @@ class PriceTimelineCard extends i {
             }
             
             .day-toggle {
-              display: flex;
-              justify-content: center;
-              align-items: center;
-              margin-top: 12px;
+              display:flex;
+              width:100%;
+              margin-top:12px;
             }
 
-            .toggle-button {
-              position: relative;
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              background-color: rgba(189, 189, 189, 0.5); /* grau */
-              border-radius: 9999px;
-              width: 100%;
-              height: 35px;
-              cursor: pointer;
-              overflow: hidden;
-              transition: background-color 0.3s;
-            }
-          
-            .toggle-button span {
-              flex: 1;
-              text-align: center;
-              color: white;
-              font-size: 14px;
-              font-weight: 600;
-              z-index: 2;
-              pointer-events: none;
+            .day-toggle .period-control {
+              width:100%;
             }
 
-            .toggle-indicator {
-              position: absolute;
-              top: 4px;
-              left: 4px;
-              width: calc(50% - 4px);
-              height: calc(100% - 8px);
-              background-color: white;
-              border-radius: 9999px;
-              transition: left 0.25s ease;
-              z-index: 1;
-            }
-            
-            .active-today .toggle-indicator {
-              left: 4px;
-            }
-            .active-tomorrow .toggle-indicator {
-              left: calc(50% + 0px);
-            }
-            
-            .active-today span.today,
-            .active-tomorrow span.tomorrow {
-              color: #333;
+            .day-toggle .period-control button {
+              flex:1 1 0;
             }
             
             .cheap-times-summary {
@@ -1984,22 +1938,23 @@ class PriceTimelineCard extends i {
               transform: translateX(-50%);
               width: 0;
               height: 0;
-              border-left: 8px solid transparent;
-              border-right: 8px solid transparent;
-              border-top: 11px solid var(--info-color, #2196f3);
+              border-left: 10px solid transparent;
+              border-right: 10px solid transparent;
+              border-top: 13px solid var(--info-color, #2196f3);
               filter: drop-shadow(0 1px 2px var(--card-bg));
-              z-index:1;
+              z-index:2;
             }
 
             .block.current::after {
               content:"";
               position:absolute;
-              top:-4px;
+              top:-24px;
               left:50%;
-              width:2px;
-              height:4px;
+              width:3px;
+              height:11px;
               background:var(--info-color, #2196f3);
               transform:translateX(-50%);
+              border-radius:3px 3px 0 0;
             }
             
             .blocks-time-labels {
@@ -2053,9 +2008,11 @@ class PriceTimelineCard extends i {
 
   setConfig(config) {
     const price = config.price || config.entity || "";
+    const startView = config.navigation_settings?.start_view ?? config.start_view ?? "today";
     
-    // Only reset _dayOffset if this is the initial config or price entity changed
-    const shouldResetOffset = !this.config || this.config.price !== price;
+    const shouldResetOffset = !this.config ||
+      this.config.price !== price ||
+      this.config.navigation_settings?.start_view !== startView;
     
     this.config = {
       ...config,
@@ -2065,7 +2022,7 @@ class PriceTimelineCard extends i {
       window_hours: config.window_hours ?? 2,
       navigation_settings: {
         day_switch: config.navigation_settings?.day_switch ?? config.day_switch ?? true,
-        start_view: config.navigation_settings?.start_view ?? config.start_view ?? "today",
+        start_view: startView,
         ...config.navigation_settings,
       },
       display_settings: {
@@ -2082,6 +2039,9 @@ class PriceTimelineCard extends i {
       switch (this.config.navigation_settings?.start_view) {
         case "tomorrow":
           this._dayOffset = 1;
+          break;
+        case "from_now":
+          this._dayOffset = 2;
           break;
         default:
           this._dayOffset = 0;
@@ -2162,6 +2122,28 @@ class PriceTimelineCard extends i {
     const allData = normalizePriceData(attributes);
     
     if (offset === 2) {
+      const now = Date.now();
+      const until = now + 24 * 60 * 60 * 1000;
+
+      return allData.flatMap((item, index) => {
+        const start = new Date(item.start_time).getTime();
+        const declaredEnd = new Date(item.end_time ?? "").getTime();
+        const nextStart = new Date(allData[index + 1]?.start_time).getTime();
+        const end = Number.isFinite(declaredEnd) && declaredEnd > start
+          ? declaredEnd
+          : Number.isFinite(nextStart) && nextStart > start
+            ? nextStart
+            : start + 60 * 60 * 1000;
+
+        if (end <= now || start >= until) return [];
+
+        return [{
+          ...item,
+          start_time: new Date(Math.max(start, now)).toISOString(),
+          end_time: new Date(Math.min(end, until)).toISOString(),
+        }];
+      });
+    } else if (offset === 3) {
       const now = new Date();
       const yesterday = new Date(now);
       yesterday.setDate(now.getDate() - 1);
@@ -2421,6 +2403,30 @@ class PriceTimelineCard extends i {
       });
       
       let futurePhases = this._getFutureCheapPhases(result);
+      if (offset === 2) {
+        const now = Date.now();
+        const until = now + 24 * 60 * 60 * 1000;
+
+        return Object.entries(futurePhases).reduce((filtered, [day, phases]) => {
+          const visible = phases.flatMap((phase) => {
+            const start = new Date(phase.start).getTime();
+            const end = new Date(phase.end).getTime();
+            const clippedStart = Math.max(start, now);
+            const clippedEnd = Math.min(end, until);
+            if (clippedEnd <= clippedStart) return [];
+
+            return [{
+              ...phase,
+              start: _localISODateTime(new Date(clippedStart)),
+              end: _localISODateTime(new Date(clippedEnd)),
+            }];
+          });
+
+          if (visible.length) filtered[day] = visible;
+          return filtered;
+        }, {});
+      }
+
       if(offset === 0 || offset === 1){
       const date = new Date();
         date.setDate(date.getDate() + offset);
@@ -2826,14 +2832,10 @@ class PriceTimelineCard extends i {
   }
 
 
-  _toggleDayView() {
-    this._dayOffset = this._dayOffset === 0 ? 1 : 0;
-    this.requestUpdate();
-  }
-
   _setDayView(offset) {
     if (this._dayOffset !== offset) {
       this._dayOffset = offset;
+      this.selectedIndex = undefined;
       this.requestUpdate();
     }
   }
@@ -2873,17 +2875,21 @@ class PriceTimelineCard extends i {
   //TOGGLER
   //---------------------   
   _renderToggler(lang) {
-    const activeClass = this._dayOffset === 0 ? "active-today" : "active-tomorrow";
-
     return b`
       <div class="day-toggle no-tap">
-        <div class="toggle-button ${activeClass}" @click=${this._toggleDayView}>
-          <div class="toggle-indicator"></div>
-          <span class="today">${localize("editor_start_today", lang)}</span>
-          <span class="tomorrow">${localize("editor_start_tomorrow", lang)}</span>
+        <div class="period-control">
+          <button class="${this._dayOffset === 0 ? "active" : ""}" @click=${() => this._setDayView(0)}>
+            ${localize("editor_start_today", lang)}
+          </button>
+          <button class="${this._dayOffset === 1 ? "active" : ""}" @click=${() => this._setDayView(1)}>
+            ${localize("editor_start_tomorrow", lang)}
+          </button>
+          <button class="${this._dayOffset === 2 ? "active" : ""}" @click=${() => this._setDayView(2)}>
+            ${localize("editor_start_from_now", lang)}
+          </button>
         </div>
       </div>
-        `
+    `;
   }
 
   // --------------------
@@ -2903,23 +2909,13 @@ class PriceTimelineCard extends i {
   //---------------------
   _renderCheapTimes(futurePhases, data, selectedIndex) {
     const locale = this._hass?.locale?.language || this._lang;
-    const today = new Date();
-    const todayKey = _localYYYYMMDD(today);
-    const tomorrow = new Date(today);
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    const tomorrowKey = _localYYYYMMDD(tomorrow);
     const formatTime = (date) =>
       date.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: false });
-    const ranges = Object.entries(futurePhases).flatMap(([day, phases]) =>
+    const ranges = Object.values(futurePhases).flatMap((phases) =>
       phases.map((phase) => {
         const start = new Date(phase.start);
         const end = new Date(phase.end);
-        const dayLabel = day === todayKey
-          ? ""
-          : day === tomorrowKey
-            ? `${localize("editor_start_tomorrow", this._lang)} · `
-            : `${new Intl.DateTimeFormat(locale, { month: "short", day: "numeric" }).format(start)} · `;
-        return `${dayLabel}${formatTime(start)}–${formatTime(end)}`;
+        return `${formatTime(start)}–${formatTime(end)}`;
       })
     );
 
@@ -2960,7 +2956,7 @@ class PriceTimelineCard extends i {
     const { min, max } = this._getPriceRange(data);
     const tiers = getPriceTiers(data);
     const windowHours = Math.max(1, Math.min(24, Number(this.config.window_hours) || 2));
-    const notBefore = this._dayOffset === 0 ? Date.now() : 0;
+    const notBefore = [0, 2].includes(this._dayOffset) ? Date.now() : 0;
     const cheapest = this._getCheapestWindow(data, windowHours, notBefore);
     const locale = this._hass?.locale?.language || lang;
     const unit = this._hass?.states?.[this.config.price]?.attributes?.unit_of_measurement || "EUR/kWh";
@@ -3044,7 +3040,7 @@ class PriceTimelineCard extends i {
     const cheapest = this._getCheapestWindow(
       data,
       windowHours,
-      this._dayOffset === 0 ? Date.now() : 0
+      [0, 2].includes(this._dayOffset) ? Date.now() : 0
     );
     const locale = this._hass?.locale?.language || lang;
     const sourceUnit = this._hass?.states?.[this.config.price]?.attributes?.unit_of_measurement || "EUR/kWh";
@@ -3063,7 +3059,9 @@ class PriceTimelineCard extends i {
       : localize("no_upcoming_window", lang);
     const dayLabel = this._dayOffset === 1
       ? localize("label_tomorrow_price", lang)
-      : localize("label_today_price", lang);
+      : this._dayOffset === 2
+        ? localize("editor_start_from_now", lang)
+        : localize("label_today_price", lang);
 
     return b`
       <div class="classic-timeline">
@@ -3443,18 +3441,17 @@ class PriceTimelineCard extends i {
       ;
   }
 
-  _renderCardHeading(entity, lang) {
+  _renderCardHeading() {
     const configuredTitle = typeof this.config.title === "string" ? this.config.title.trim() : "";
-    const title = configuredTitle ||
-      entity.attributes?.friendly_name ||
-      localize("label_card_title", lang);
+    if (!configuredTitle) return b``;
+
     const icon = typeof this.config.icon === "string" ? this.config.icon : "";
 
     return b`
       <div class="dynamic-heading">
         <div class="dynamic-title">
           ${icon ? b`<ha-icon icon="${icon}"></ha-icon>` : ""}
-          <span class="title-text">${title}</span>
+          <span class="title-text">${configuredTitle}</span>
         </div>
       </div>
     `;
@@ -3492,7 +3489,7 @@ class PriceTimelineCard extends i {
       return b`<ha-card>${this._renderNoAttributes(lang)}</ha-card>`;
     }
 
-    let offset = (this.config.view === "graph") ? 2 : this._dayOffset;
+    let offset = (this.config.view === "graph") ? 3 : this._dayOffset;
     let data = this._getDataForOffset(entity, offset);
 
     if (this.config.view === "graph") {
@@ -3544,7 +3541,7 @@ class PriceTimelineCard extends i {
         cardContent = this._renderBar(data, dataIntervalls, currentIndex, avg, lang);
         break;
       case "blocks":
-        const currentTimeIndex = this._dayOffset === 0
+        const currentTimeIndex = [0, 2].includes(this._dayOffset)
           ? this._getCurrentDataIndex(data, new Date())
           : -1;
         cardContent = this._renderBlocks(data, dataIntervalls, currentTimeIndex, avg, lang);
@@ -3565,7 +3562,7 @@ class PriceTimelineCard extends i {
     return b`
         <ha-card>
                 <div class="card-content">
-                  ${this._renderCardHeading(entity, lang)}
+                  ${this._renderCardHeading()}
                   <div class="card-main ${isOverview ? "overview-main" : ""}" @pointerup=${(ev) => this._onTap(ev)}>${cardContent}</div>
                   ${showCheapPhases || showPriceSummary
                     ? this._renderCheapTimes(showCheapPhases ? dataIntervalls : {}, data, currentIndex)
@@ -3835,6 +3832,7 @@ class PriceTimelineEditor extends i {
                 options: [
                   { value: "today", label: localize("editor_start_today", lang) },
                   { value: "tomorrow", label: localize("editor_start_tomorrow", lang) },
+                  { value: "from_now", label: localize("editor_start_from_now", lang) },
                 ],
               },
             },
