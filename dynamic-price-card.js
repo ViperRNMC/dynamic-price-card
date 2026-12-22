@@ -3443,15 +3443,14 @@ class PriceTimelineCard extends i {
 
   _renderCardHeading() {
     const configuredTitle = typeof this.config.title === "string" ? this.config.title.trim() : "";
-    if (!configuredTitle) return b``;
-
-    const icon = typeof this.config.icon === "string" ? this.config.icon : "";
+    const icon = typeof this.config.icon === "string" ? this.config.icon.trim() : "";
+    if (!configuredTitle && !icon) return b``;
 
     return b`
       <div class="dynamic-heading">
         <div class="dynamic-title">
           ${icon ? b`<ha-icon icon="${icon}"></ha-icon>` : ""}
-          <span class="title-text">${configuredTitle}</span>
+          ${configuredTitle ? b`<span class="title-text">${configuredTitle}</span>` : ""}
         </div>
       </div>
     `;
@@ -3628,7 +3627,11 @@ class PriceTimelineCard extends i {
       blocks: 3,
     }[view] ?? 6;
 
-    return baseSize + (this.config?.display_settings?.slider ? 1 : 0);
+    const hasHeading =
+      (typeof this.config?.title === "string" && this.config.title.trim()) ||
+      (typeof this.config?.icon === "string" && this.config.icon.trim());
+
+    return Math.max(2, baseSize - (hasHeading ? 0 : 1)) + (this.config?.display_settings?.slider ? 1 : 0);
   }
 }
 
