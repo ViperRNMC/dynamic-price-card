@@ -2766,15 +2766,14 @@ class PriceTimelineCard extends LitElement {
 
   _renderCardHeading() {
     const configuredTitle = typeof this.config.title === "string" ? this.config.title.trim() : "";
-    if (!configuredTitle) return html``;
-
-    const icon = typeof this.config.icon === "string" ? this.config.icon : "";
+    const icon = typeof this.config.icon === "string" ? this.config.icon.trim() : "";
+    if (!configuredTitle && !icon) return html``;
 
     return html`
       <div class="dynamic-heading">
         <div class="dynamic-title">
           ${icon ? html`<ha-icon icon="${icon}"></ha-icon>` : ""}
-          <span class="title-text">${configuredTitle}</span>
+          ${configuredTitle ? html`<span class="title-text">${configuredTitle}</span>` : ""}
         </div>
       </div>
     `;
@@ -2951,7 +2950,11 @@ class PriceTimelineCard extends LitElement {
       blocks: 3,
     }[view] ?? 6;
 
-    return baseSize + (this.config?.display_settings?.slider ? 1 : 0);
+    const hasHeading =
+      (typeof this.config?.title === "string" && this.config.title.trim()) ||
+      (typeof this.config?.icon === "string" && this.config.icon.trim());
+
+    return Math.max(2, baseSize - (hasHeading ? 0 : 1)) + (this.config?.display_settings?.slider ? 1 : 0);
   }
 }
 
