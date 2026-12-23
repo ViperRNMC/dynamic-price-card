@@ -83,7 +83,7 @@ test("auto-selects only a unique dynamic price sensor", () => {
 
 test("classifies prices by daily quartiles", () => {
   const data = [1, 2, 3, 4].map((price, index) => ({
-    start_time: `2026-12-13T0${index}:00:00+01:00`,
+    start_time: `2026-12-13T0${index}:00:00Z`,
     price_per_kwh: price,
   }));
 
