@@ -5,6 +5,8 @@ export default {
   no_data_prices: "Je entiteit heeft geen prijzen in het juiste formaat – zie readme",
   missing_price: "Selecteer een prijssensor in de kaarteditor.",
   label_today_price: "Prijs van vandaag",
+  label_now: "Nu",
+  label_tomorrow_divider: "Morgen",
   label_time_nextDay: "Tijdsperiode",
   unit_cent: "Cent",
   label_tomorrow_price: "Prijs van morgen",
@@ -71,4 +73,9 @@ export default {
   editor_navigation_settings: "Periode-instellingen",
   editor_price_optimization: "Prijsoptimalisatie",
   editor_appearance_settings: "Uiterlijk",
+  editor_start_now: "Nu",
+  editor_now_hours_24: "24 uur",
+  editor_now_hours_48: "48 uur",
+  editor_cheapest_hour_color_label: "Goedkoop-uur kleur",
+  editor_cheapest_hour_color_desc: "Optionele CSS-kleur voor de goedkoop-uur markering in de grafiekweergave (bijv. #00c896)",
 };

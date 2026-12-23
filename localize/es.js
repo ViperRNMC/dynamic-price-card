@@ -58,4 +58,9 @@ export default {
   editor_navigation_settings: "Configuración de período",
   editor_price_optimization: "Optimización de precios",
   editor_appearance_settings: "Apariencia",
+  editor_start_now: "Ahora",
+  editor_now_hours_24: "24 horas",
+  editor_now_hours_48: "48 horas",
+  label_now: "Ahora",
+  label_tomorrow_divider: "Mañana",
 };

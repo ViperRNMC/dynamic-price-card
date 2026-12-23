@@ -58,4 +58,9 @@ export default {
   editor_navigation_settings: "Periodeinnstillinger",
   editor_price_optimization: "Prisoptimalisering",
   editor_appearance_settings: "Utseende",
+  editor_start_now: "Nå",
+  editor_now_hours_24: "24 timer",
+  editor_now_hours_48: "48 timer",
+  label_now: "Nå",
+  label_tomorrow_divider: "I morgen",
 };

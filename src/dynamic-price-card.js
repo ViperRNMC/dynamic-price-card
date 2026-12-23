@@ -435,6 +435,7 @@ class PriceTimelineCard extends LitElement {
               height:8px;
               min-width:0;
               overflow:hidden;
+              position:relative;
             }
 
             .classic-segment {
@@ -1089,6 +1090,24 @@ class PriceTimelineCard extends LitElement {
               text-overflow:ellipsis;
             }
 
+            .cheap-times-summary.no-current {
+              justify-content:flex-start;
+            }
+
+            .cheap-times-summary.no-current .cheap-times-icon {
+              margin-left:0;
+            }
+
+            .cheap-times-summary.no-current .cheap-times-ranges {
+              flex:1 1 auto;
+              justify-content:flex-start;
+            }
+
+            .cheap-times-summary.no-current .cheap-time-chip {
+              flex:1 1 auto;
+              text-align:center;
+            }
+
             .cheap-times-icon {
               margin-left:auto;
               color:var(--success-color, var(--primary-color));
@@ -1133,8 +1152,22 @@ class PriceTimelineCard extends LitElement {
             }
             
             .bar-current-price {
+              display: flex;
+              flex-direction: column;
+              align-items: flex-end;
+              line-height: 1.15;
+            }
+
+            .bar-price {
               font-size: 16px;
               font-weight: 600;
+            }
+
+            .bar-time {
+              font-size: 12px;
+              font-weight: 500;
+              color: var(--card-subtle, #9aa4b2);
+              font-variant-numeric: tabular-nums;
             }
             
             .bars-wrapper {
@@ -1229,6 +1262,7 @@ class PriceTimelineCard extends LitElement {
               display: flex;
               gap: 1px;
               min-width:0;
+              position:relative;
             }
             
             .block {
@@ -1278,6 +1312,74 @@ class PriceTimelineCard extends LitElement {
               background:var(--info-color, #2196f3);
               transform:translateX(-50%);
               border-radius:3px 3px 0 0;
+            }
+
+            /* Now mode: "now" marker and tomorrow-boundary divider */
+            .now-marker {
+              position:absolute;
+              top:-18px;
+              bottom:0;
+              width:2px;
+              background:var(--info-color, #2196f3);
+              border-radius:2px;
+              z-index:7;
+              pointer-events:none;
+            }
+            .now-marker > span {
+              position:absolute;
+              left:50%;
+              top:0;
+              transform:translate(-50%, -100%);
+              padding:1px 6px;
+              background:var(--info-color, #2196f3);
+              color:var(--info-text, #fff);
+              border-radius:4px;
+              font-size:9px;
+              font-weight:700;
+              line-height:15px;
+              white-space:nowrap;
+              box-shadow:0 1px 3px rgba(0,0,0,0.25);
+            }
+            .day-divider {
+              position:absolute;
+              top:-12px;
+              bottom:-6px;
+              width:2px;
+              background:var(--card-text, rgba(0,0,0,0.3));
+              opacity:0.4;
+              z-index:5;
+              pointer-events:none;
+            }
+            .day-divider > span {
+              position:absolute;
+              left:50%;
+              top:0;
+              transform:translate(-50%, -100%);
+              padding:0 4px;
+              background:var(--card-bg, #fafafa);
+              color:var(--card-subtle, rgba(0,0,0,0.55));
+              border-radius:3px;
+              font-size:9px;
+              font-weight:600;
+              white-space:nowrap;
+            }
+            .card-content.now-mode .timeline,
+            .card-content.now-mode .bars-wrapper,
+            .card-content.now-mode .classic-rail,
+            .card-content.now-mode .blocks-row {
+              overflow:visible;
+            }
+            .card-content.now-mode .timeline {
+              margin-top:22px;
+            }
+            .card-content.now-mode .bars-wrapper {
+              margin-top:22px;
+            }
+            .card-content.now-mode .classic-rail {
+              margin-top:22px;
+            }
+            .card-content.now-mode .blocks-container {
+              padding-top:22px;
             }
             
             .blocks-time-labels {
@@ -1363,6 +1465,7 @@ class PriceTimelineCard extends LitElement {
         case "tomorrow":
           this._dayOffset = 1;
           break;
+        case "now":
         case "from_now":
           this._dayOffset = 2;
           break;
@@ -1445,8 +1548,16 @@ class PriceTimelineCard extends LitElement {
     const allData = normalizePriceData(attributes);
     
     if (offset === 2) {
+      // "Now" view: window runs from the start of the current hour (-1h for
+      // context) up to the selected number of hours ahead, so the now marker
+      // sits near the beginning of the display.
       const now = Date.now();
-      const until = now + 24 * 60 * 60 * 1000;
+      const configuredHours = Number(this.config?.navigation_settings?.now_hours);
+      const hours = [24, 48].includes(configuredHours) ? configuredHours : 24;
+      const nowDate = new Date(now);
+      nowDate.setMinutes(0, 0, 0);
+      const windowStart = nowDate.getTime() - 60 * 60 * 1000;
+      const until = nowDate.getTime() + hours * 60 * 60 * 1000;
 
       return allData.flatMap((item, index) => {
         const start = new Date(item.start_time).getTime();
@@ -1458,11 +1569,11 @@ class PriceTimelineCard extends LitElement {
             ? nextStart
             : start + 60 * 60 * 1000;
 
-        if (end <= now || start >= until) return [];
+        if (end <= windowStart || start >= until) return [];
 
         return [{
           ...item,
-          start_time: new Date(Math.max(start, now)).toISOString(),
+          start_time: new Date(Math.max(start, windowStart)).toISOString(),
           end_time: new Date(Math.min(end, until)).toISOString(),
         }];
       });
@@ -2208,7 +2319,7 @@ class PriceTimelineCard extends LitElement {
             ${localize("editor_start_tomorrow", lang)}
           </button>
           <button class="${this._dayOffset === 2 ? "active" : ""}" @click=${() => this._setDayView(2)}>
-            ${localize("editor_start_from_now", lang)}
+            ${localize("editor_start_now", lang)}
           </button>
         </div>
       </div>
@@ -2230,7 +2341,7 @@ class PriceTimelineCard extends LitElement {
   // --------------------
   //CHEAPTIMES
   //---------------------
-  _renderCheapTimes(futurePhases, data, selectedIndex) {
+  _renderCheapTimes(futurePhases, data, selectedIndex, hideCurrentPrice = false) {
     const locale = this._hass?.locale?.language || this._lang;
     const formatTime = (date) =>
       date.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: false });
@@ -2257,8 +2368,8 @@ class PriceTimelineCard extends LitElement {
     if (!accessibleLabel) return html``;
 
     return html`
-      <div class="cheap-times-summary" role="note" aria-label="${accessibleLabel}" title="${accessibleLabel}">
-        <span class="current-price-summary" aria-live="polite">${selectedLabel}</span>
+      <div class="cheap-times-summary ${hideCurrentPrice ? 'no-current' : ''}" role="note" aria-label="${accessibleLabel}" title="${accessibleLabel}">
+        ${!hideCurrentPrice ? html`<span class="current-price-summary" aria-live="polite">${selectedLabel}</span>` : ''}
         ${ranges.length ? html`
           <span class="cheap-times-icon">🍃</span>
           <strong class="cheap-times-label">${localize("label_cheap", this._lang)}</strong>
@@ -2274,6 +2385,61 @@ class PriceTimelineCard extends LitElement {
   // --------------------
   //TIMELINE
   //---------------------
+  // Renders the "now" marker (now mode) and the tomorrow boundary divider
+  // (any view whose window spans into the next day). Absolutely positioned
+  // inside the rail container.
+  _renderNowOverlay(data, lang) {
+    if (!data || data.length < 2) return "";
+    const first = new Date(data[0].start_time).getTime();
+    const last = new Date(data[data.length - 1].end_time ?? data[data.length - 1].start_time).getTime();
+    const total = last - first;
+    if (total <= 0) return "";
+
+    // Tomorrow boundary: first slot whose day differs from today
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    let boundaryTime = null;
+    for (const item of data) {
+      const d = new Date(item.start_time); d.setHours(0, 0, 0, 0);
+      if (d.getTime() !== today.getTime()) {
+        boundaryTime = new Date(item.start_time).getTime();
+        break;
+      }
+    }
+
+    let parts = html``;
+    if (this._dayOffset === 2) {
+      const now = Date.now();
+      if (now > first && now < last) {
+        const pct = Math.max(0, Math.min(100, ((now - first) / total) * 100));
+        parts = html`${parts}<div class="now-marker" style="left:${pct}%"><span>${localize("label_now", lang)}</span></div>`;
+      }
+    }
+    if (boundaryTime != null) {
+      const pct = Math.max(0, Math.min(100, ((boundaryTime - first) / total) * 100));
+      parts = html`${parts}<div class="day-divider" style="left:${pct}%"><span>${localize("label_tomorrow_divider", lang)}</span></div>`;
+    }
+    return parts;
+  }
+
+  // Scale labels that match the actual data window (in now mode the window
+  // does not start at 00:00).
+  _renderScaleLabels(data) {
+    if (this._dayOffset !== 2) {
+      return [0, 6, 12, 18, 24].map((h) => `${String(h).padStart(2, "0")}:00`);
+    }
+    const first = new Date(data[0].start_time).getTime();
+    const last = new Date(data[data.length - 1].end_time ?? data[data.length - 1].start_time).getTime();
+    const total = last - first;
+    if (total <= 0) return [0, 6, 12, 18, 24].map((h) => `${String(h).padStart(2, "0")}:00`);
+    const locale = this._hass?.locale?.language || this._lang;
+    const labels = [];
+    for (let i = 0; i < 5; i++) {
+      const t = first + total * (i / 4);
+      labels.push(new Date(t).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: false }));
+    }
+    return labels;
+  }
+
   _renderTimeline(data, currentIndex, avg, lang) {
     const current = data[currentIndex];
     const { min, max } = this._getPriceRange(data);
@@ -2318,6 +2484,7 @@ class PriceTimelineCard extends LitElement {
         <span>${localize("label_expensive", lang)}</span>
       </div>
       <div class="timeline" @mouseleave=${this._hideTooltip}>
+        ${this._renderNowOverlay(data, lang)}
         ${data.map((item, index) => {
           const ratio = max === min ? 0.55 : (item.price_per_kwh - min) / (max - min);
           const height = 22 + ratio * 78;
@@ -2343,9 +2510,7 @@ class PriceTimelineCard extends LitElement {
         })}
       </div>
       <div class="scale">
-        ${[0, 6, 12, 18, 24].map((hour) =>
-          html`<span>${String(hour).padStart(2, "0")}:00</span>`
-        )}
+        ${this._renderScaleLabels(data).map((label) => html`<span>${label}</span>`)}
       </div>
       <div class="dynamic-legend">
         <span><i class="legend-dot cheap"></i>${localize("label_cheap", lang)}</span>
@@ -2383,7 +2548,7 @@ class PriceTimelineCard extends LitElement {
     const dayLabel = this._dayOffset === 1
       ? localize("label_tomorrow_price", lang)
       : this._dayOffset === 2
-        ? localize("editor_start_from_now", lang)
+        ? localize("editor_start_now", lang)
         : localize("label_today_price", lang);
 
     return html`
@@ -2399,6 +2564,7 @@ class PriceTimelineCard extends LitElement {
           </div>
         </div>
         <div class="classic-rail" @mouseleave=${this._hideTooltip}>
+          ${this._renderNowOverlay(data, lang)}
           ${data.map((item, index) => {
             const start = new Date(item.start_time).getTime();
             const end = new Date(
@@ -2420,9 +2586,7 @@ class PriceTimelineCard extends LitElement {
           })}
         </div>
         <div class="classic-scale">
-          ${[0, 6, 12, 18, 24].map((hour) =>
-            html`<span>${String(hour).padStart(2, "0")}:00</span>`
-          )}
+          ${this._renderScaleLabels(data).map((label) => html`<span>${label}</span>`)}
         </div>
         ${cheapest ? html`
           <div class="classic-cheapest">
@@ -2479,6 +2643,8 @@ class PriceTimelineCard extends LitElement {
     const formattedPrice = ((currentPrice * 100).toFixed(1))
       .replace('.', ',')
       .replace(/,0$/, '');
+    const currentTime = new Date(data[currentIndex].start_time);
+    const timeStr = `${String(currentTime.getHours()).padStart(2, '0')}:${String(currentTime.getMinutes()).padStart(2, '0')}`;
 
     // Calculate cheap intervals for highlighting
     const cheapFlags = this.config.price_optimization?.cheap_times 
@@ -2489,10 +2655,14 @@ class PriceTimelineCard extends LitElement {
       <div class="bar-container">
         <div class="bar-header">
           <div class="bar-title">${localize("label_price", lang)}</div>
-          <div class="bar-current-price">${formattedPrice} ${this._getCurrency(lang)}</div>
+          <div class="bar-current-price">
+            <span class="bar-price">${formattedPrice} ${this._getCurrency(lang)}</span>
+            <span class="bar-time">${timeStr}</span>
+          </div>
         </div>
         
         <div class="bars-wrapper" @mouseleave=${this._hideTooltip}>
+          ${this._renderNowOverlay(data, lang)}
           ${data.map((d, i) => {
             const height = ((d.price_per_kwh - min) / (max - min || 1)) * 100;
             const color = this._getColorForPrice(d.price_per_kwh, min, max);
@@ -2555,6 +2725,7 @@ class PriceTimelineCard extends LitElement {
     return html`
       <div class="blocks-container" @mouseleave=${() => this._hideTooltip()}>
         <div class="blocks-row">
+          ${this._renderNowOverlay(data, lang)}
           ${data.map((d, i) => {
               const globalIndex = i;
               const isCurrent = globalIndex === currentTimeIndex;
@@ -2574,6 +2745,7 @@ class PriceTimelineCard extends LitElement {
                   style="background: ${color}; box-shadow: ${cheapOutline};"
                   @mouseenter=${(e) => this._showTooltip(e, timeStr, priceStr, currency)}
                   @mousemove=${(e) => this._moveTooltip(e)}
+                  @pointerup=${(e) => this._showTooltip(e, timeStr, priceStr, currency)}
                 ></div>
               `;
             })}
@@ -2883,11 +3055,11 @@ class PriceTimelineCard extends LitElement {
 
     return html`
         <ha-card>
-                <div class="card-content">
+                <div class="card-content ${this._dayOffset === 2 ? "now-mode" : ""}">
                   ${this._renderCardHeading()}
                   <div class="card-main ${isOverview ? "overview-main" : ""}" @pointerup=${(ev) => this._onTap(ev)}>${cardContent}</div>
                   ${showCheapPhases || showPriceSummary
-                    ? this._renderCheapTimes(showCheapPhases ? dataIntervalls : {}, data, currentIndex)
+                    ? this._renderCheapTimes(showCheapPhases ? dataIntervalls : {}, data, currentIndex, this.config.view === "bar")
                     : ""}
                   ${showDayToggle ? this._renderToggler(lang) : ""}
                   ${sliderEnabled ? this._renderSlider(data, currentIndex) : ""}
@@ -2986,6 +3158,7 @@ class PriceTimelineEditor extends LitElement {
       navigation_settings: {
         day_switch: true,
         start_view: "today",
+        now_hours: 24,
       },
       price_optimization: {
         cheap_times: false,
@@ -3158,10 +3331,22 @@ class PriceTimelineEditor extends LitElement {
                 options: [
                   { value: "today", label: localize("editor_start_today", lang) },
                   { value: "tomorrow", label: localize("editor_start_tomorrow", lang) },
-                  { value: "from_now", label: localize("editor_start_from_now", lang) },
+                  { value: "now", label: localize("editor_start_now", lang) },
                 ],
               },
             },
+          },
+          {
+            name: "now_hours",
+            selector: {
+              select: {
+                options: [
+                  { value: 24, label: localize("editor_now_hours_24", lang) },
+                  { value: 48, label: localize("editor_now_hours_48", lang) },
+                ],
+              },
+            },
+            condition: { name: "start_view", equal: "now" },
           },
         ],
       }] : []),
@@ -3240,7 +3425,11 @@ class PriceTimelineEditor extends LitElement {
       },
       navigation_settings: {
         day_switch: this._config.navigation_settings?.day_switch ?? true,
-        start_view: this._config.navigation_settings?.start_view ?? "today",
+        start_view: (() => {
+          const v = this._config.navigation_settings?.start_view ?? "today";
+          return v === "from_now" ? "now" : v;
+        })(),
+        now_hours: this._config.navigation_settings?.now_hours ?? 24,
       },
       price_optimization: {
         ...(supportsCheapPhases ? { cheap_times: this._config.price_optimization?.cheap_times ?? false } : {}),

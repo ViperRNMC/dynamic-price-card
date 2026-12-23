@@ -5,6 +5,8 @@ export default {
   no_data_prices: "Your entity has no prices in the correct format - see the readme",
   missing_price: "Select a price sensor in the card editor.",
   label_today_price: "Today's price",
+  label_now: "Now",
+  label_tomorrow_divider: "Tomorrow",
   label_time_nextDay: "Price range",
   label_average_price: "Average Price",
   label_price: "Price",
@@ -72,4 +74,7 @@ export default {
   editor_navigation_settings: "Period Settings",
   editor_price_optimization: "Price Optimization",
   editor_appearance_settings: "Appearance",
+  editor_start_now: "Now",
+  editor_now_hours_24: "24 hours",
+  editor_now_hours_48: "48 hours",
 };
