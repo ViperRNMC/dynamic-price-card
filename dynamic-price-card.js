@@ -2021,10 +2021,6 @@ class PriceTimelineCard extends i {
               z-index:2;
             }
 
-            .card-content.now-mode .block.current::before {
-              display:none;
-            }
-
             .now-marker {
               position:absolute;
               top:-14px;
