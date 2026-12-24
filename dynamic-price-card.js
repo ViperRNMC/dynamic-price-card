@@ -2021,19 +2021,10 @@ class PriceTimelineCard extends i {
               z-index:2;
             }
 
-            .block.current::after {
-              content:"";
-              position:absolute;
-              top:-24px;
-              left:50%;
-              width:3px;
-              height:11px;
-              background:var(--info-color, #2196f3);
-              transform:translateX(-50%);
-              border-radius:3px 3px 0 0;
+            .card-content.now-mode .block.current::before {
+              display:none;
             }
 
-            /* Now mode: "now" marker and tomorrow-boundary divider */
             .now-marker {
               position:absolute;
               top:-14px;
@@ -2048,6 +2039,7 @@ class PriceTimelineCard extends i {
               z-index:7;
               pointer-events:none;
             }
+
             .day-divider {
               position:absolute;
               top:-12px;
@@ -3116,11 +3108,20 @@ class PriceTimelineCard extends i {
 
     let parts = b``;
     if (this._dayOffset === 2) {
-      const now = Date.now();
-      if (now > first && now < last) {
-        const pct = Math.max(0, Math.min(100, ((now - first) / total) * 100));
-        parts = b`${parts}<div class="now-marker" style="left:${pct}%"></div>`;
-      }
+        const now = Date.now();
+        if (now > first && now < last) {
+          let markerTime = now;
+          if (this.config.view === "blocks") {
+            const currentIndex = this._getCurrentDataIndex(data, new Date(now));
+            const currentStart = new Date(data[currentIndex].start_time).getTime();
+            const currentEnd = new Date(
+              data[currentIndex].end_time ?? data[currentIndex + 1]?.start_time ?? now
+            ).getTime();
+            markerTime = (currentStart + currentEnd) / 2;
+          }
+          const pct = Math.max(0, Math.min(100, ((markerTime - first) / total) * 100));
+          parts = b`${parts}<div class="now-marker" style="left:${pct}%"></div>`;
+        }
     }
     if (boundaryTime != null) {
       const pct = Math.max(0, Math.min(100, ((boundaryTime - first) / total) * 100));
