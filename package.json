@@ -1,6 +1,6 @@
 {
   "name": "dynamic-price-card",
-  "version": "2026.12.5",
+  "version": "2026.12.6",
   "description": "Dynamic electricity price card for Home Assistant",
   "type": "module",
   "scripts": {
