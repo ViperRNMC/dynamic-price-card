@@ -1,6 +1,7 @@
 ![Dynamic Price Card banner](./assets/dynamic-price-card-banner.svg)
 
 [![HACS](https://img.shields.io/badge/HACS-Custom%20repository-blue?style=flat&logo=homeassistantcommunitystore)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ViperRNMC&repository=dynamic-price-card&category=plugin)
+[![Add to Home Assistant](https://my.home-assistant.io/badge?homeassistant&color=5D70C4&logo=homeassistant&style=rounded&label=Add%20to%20Home%20Assistant&logo_height=24)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ViperRNMC&repository=dynamic-price-card&category=plugin)
 [![HACS validation](https://github.com/ViperRNMC/dynamic-price-card/actions/workflows/validate.yaml/badge.svg)](https://github.com/ViperRNMC/dynamic-price-card/actions/workflows/validate.yaml)
 
 # Dynamic Price Card
@@ -21,7 +22,7 @@ A Home Assistant Lovelace card for dynamic electricity prices. View current and 
 
 ## Install
 
-In HACS, add `ViperRNMC/dynamic-price-card` as a custom **Plugin** repository, then install the card.
+Click **Add to Home Assistant**, or use the [HACS](https://github.com/hacs/integration) integration: add `ViperRNMC/dynamic-price-card` as a custom **Plugin** repository, then install the card.
 
 ## Configure in Home Assistant
 
