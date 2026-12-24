@@ -2036,28 +2036,17 @@ class PriceTimelineCard extends i {
             /* Now mode: "now" marker and tomorrow-boundary divider */
             .now-marker {
               position:absolute;
-              top:-18px;
-              bottom:0;
-              width:2px;
-              background:var(--info-color, #2196f3);
-              border-radius:2px;
+              top:-14px;
+              left:50%;
+              transform:translateX(-50%);
+              width:0;
+              height:0;
+              border-left:10px solid transparent;
+              border-right:10px solid transparent;
+              border-top:13px solid var(--info-color, #2196f3);
+              filter:drop-shadow(0 1px 2px var(--card-bg));
               z-index:7;
               pointer-events:none;
-            }
-            .now-marker > span {
-              position:absolute;
-              left:50%;
-              top:0;
-              transform:translate(-50%, -100%);
-              padding:1px 6px;
-              background:var(--info-color, #2196f3);
-              color:var(--info-text, #fff);
-              border-radius:4px;
-              font-size:9px;
-              font-weight:700;
-              line-height:15px;
-              white-space:nowrap;
-              box-shadow:0 1px 3px rgba(0,0,0,0.25);
             }
             .day-divider {
               position:absolute;
@@ -3130,7 +3119,7 @@ class PriceTimelineCard extends i {
       const now = Date.now();
       if (now > first && now < last) {
         const pct = Math.max(0, Math.min(100, ((now - first) / total) * 100));
-        parts = b`${parts}<div class="now-marker" style="left:${pct}%"><span>${localize("label_now", lang)}</span></div>`;
+        parts = b`${parts}<div class="now-marker" style="left:${pct}%"></div>`;
       }
     }
     if (boundaryTime != null) {
